@@ -116,8 +116,8 @@ Fired every time the modal/banner/inline/paywall appears on the screen.
 @ EventData example
 
 **Note:** this object has additional fields: 
-`ArticlesLeft` (INT, NULLABLE), _ArticlesViewed_ (INT, NULLABLE), _ZipCodes_ (ARRAY, NULLABLE)
-Also it fired on click on _data-mg2-action=login_. In this case eventData is jquery click event callback argument
+`ArticlesLeft` (INT, NULLABLE), `ArticlesViewed` (INT, NULLABLE), `ZipCodes` (ARRAY, NULLABLE)
+Also it fired on click on `data-mg2-action=login`. In this case eventData is jquery click event callback argument
 
 ## onActionClosed 
 _version added: 1.0_

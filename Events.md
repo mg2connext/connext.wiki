@@ -1,5 +1,5 @@
 # Events
-All event listeners on Connext are defined as callback functions on Init method. Every event returns event argument with an event specific data. To subscribe on event using callbacks a specific code should go under appropriate callback function. See example:
+All event listeners in Connext are defined as callback functions in Init method. Every event returns an event argument with the event specific data. To subscribe to event using callbacks the specific code should be under appropriate callback function. See example:
 <pre>
 	var mg2Connext = Connext.init({
 		siteCode: 'XX',
@@ -11,59 +11,63 @@ All event listeners on Connext are defined as callback functions on Init method.
 			// listener’s code goes here
 		}
 	});                        
-</pre>
-Connext is firing same events through HTML document object. A consumer can chose either option to listen Connext events, what is more preferable. To subscribe on event using document object a specific code should go under appropriate `document.addEventListener() `function. See the example:
+</pre>                      
+Connext fires the same events through HTML document object. A consumer can chose any option to listen Connext events, what is more preferable. To subscribe to the event using document object a specific code should be under appropriate `document.addEventListener ()` function. See the example:
 <pre>
-	document.addEventListener("Connext_event_name",function(e){ 
-	   // listener’s code goes here
-	})
+        document.addEventListener("Connext_event_name",function(e){
+           // listener’s code goes here
+        })
 </pre>
-Each callback function of the events get event object with parameters:
+Each callback function of the events gets event object with parameters:
 
-	{
-		AuthSystem: AUTHSYSTEM, //mg2, auth0, janrain
-		AuthProfile: object or null, (3-patry auth system profile)
-		MG2AccountData: object or null, (response from Account services)
-		CampaignId: 555,
-		CampaignName: "Campaign name",
-		Config: object (local config),
-		Conversation: object (current conversation),
-		EventData: determinate for each event type,
-		MeterLevelId: 2,
-		MeterLevel: "Metered"
-	} 
+<pre>
+{
+	AuthSystem: AUTHSYSTEM, //MG2, Auth0, Janrain, Custom
+        AuthProfile: details
+        MG2AccountData: details,
+        CampaignId: 555,
+	CampaignName: "Campaign name",
+	Config: details,
+	Conversation: details,
+	EventData: determinate for each event type,
+	MeterLevelId: 2,
+	MeterLevel: "Metered"
+	Action: details
+} 
+</pre>
 
-See below full list of events fired on Connext:
+A full list of events fired by Connext is below:
 
 ## onInit 
-version added: 1.0
+_version added: 1.0_
 
 Fired after Plugin was initialized successfully 
 
 @ EventData
 * Null - No event arguments
-You can either listen to this event either by adding some custom code to the event call back on Init finction
 
+You can either listen to this event or add some custom code to the event call back on Init function
 
 ## onMeterLevelSet 
-version added: 1.0
+_version added: 1.0_
 
-This event fires either in case of success or fail of Dynamic Meter Level determining
+This event fires in case of success or fail of the Dynamic Meter Level determination
 
 @ EventData
-* method: unique identifier for this action
+* method: a unique identifier for an action
 * level: type of action shown
 
 @ EventData example:
+<pre>
+{
+	"method": "Dynamic", // Values: default | dynamic
+	"level": 2,      	// Values: 1 | 2 | 3; (1 - free, 2 - metered, 3 - premium)
+	"rule": object,   // value defined only for ‘dynamic’  method
+}
+</pre>
 
-		{
-			"method": "Default", // Values: default | dynamic
-			"level": 2      	// Values: 1 | 2 | 3; (1 - free, 2 - metered, 3 - premium)
-		}
-
-
-## onDynamicMeterFound
- version added: 1.0
+## onDynamicMeterFound 
+_version added: 1.0_
 
 Fired after the Dynamic meter was found locally or received from the server
 
@@ -72,530 +76,299 @@ Fired after the Dynamic meter was found locally or received from the server
 
 @ EventData example
 
-
-		EventData: “QA_DynamicMeter”   	// dynamic meter name
+<pre>
+        EventData: “QA_DynamicMeter”   	// dynamic meter name  
+</pre>
 
 ## onCampaignFound 
-version added: 1.0
+_version added: 1.0_
 
 Fired after the Campaign configuration is found locally or received from the server
 
 @ EventData
-* Current Campaign id and name and conversations array per meter level
+* Current Campaign object
 
-@ EventData example:
-
-		{
-		    "id": 101234,     		// Campaign id  
-		    "Name": "Prod Campaign", // Campaign name  
-		    "Conversations": {
-		                     "Free":[{…}],
-		                     "Metered":[{…}],
-		                     "Premium":[{…}]
-		     }
-		}       
+@ EventData example
 
 ## onConversationDetermined 
-version added: 1.0
+_version added: 1.0_
 
-Fired after the 'handleArticleView' function inside 'processConversation' function because this even will update our Demo Debug details 'view' html
+Fired when conversation is found
 
 @ EventData
 * Current Conversation data object
 
 @ EventData example
 
-		{
-		    "id": 103492,	// Conversation id
-		    "Name": "5 articles desktop, 10 mobile", // Conversation name
-		    "MeterLevelId": 2,	// Values: 1 | 2 | 3;  (1 - free, 2 - metered, 3 - premium)
-		    "CampaignId": 101234,
-		    "Order": 1,
-		    "Actions": [
-		        {
-		            "id": 106927,
-		            "Name": "Register Prompt",
-		            "Description": "",
-		            "ActionTypeId": 6,
-		            "ConversationId": 103492,
-		            "Order": 1,
-		            "Who": {
-		                "Views": [
-		                    {
-		                        "Qualifier": "==",
-		                        "Val": "1"
-		                    }
-		                ]
-		            },
-		            "What": {
-		                "SavedHtmlName": "Small_notif_mng_saved",
-		                "Type": "6",
-		                "Html": ''// Action html
-		            },
-		            "When": {
-		                "Time": {
-		                    "Delay": "00"
-		                }
-		            }
-		        },
-		    ],
-		    "Options": {
-		        "Expirations": {
-		            "Time": {
-		                "val": "1",
-		                "key": "M",
-		                "nextConversation": "103492"
-		            }
-		        }
-		    },
-		    "Props": {
-		        "views": 3,
-		        "paywallLimit": "10",
-		        "isExpired": false,
-		        "expiredReason": null,
-		        "Date": {
-		            "started": "2017-06-30T18:09:41+03:00",
-		            "ended": null,
-		            "expiration": "2017-07-30T18:09:41+03:00"
-		        }
-		    }
-		}
-
 ## onCriticalError 
-version added: 1.0
+_version added: 1.0_
 
-Fired in case of authorisation error (unknown AUTH_TYPE) or error during Campaign processing
+Fired in case of an authorization error (unknown `AUTH_TYPE`) or error during Campaign processing
 
 ## onActionShown 
-version added: 1.0
+_version added: 1.0_
 
-Fired every time the modal/banner/inline/paywall appears on the screen
+Fired every time the modal/banner/inline/paywall appears on the screen. 
 
 @ EventData
 * Current Action data object
 
 @ EventData example
 
-		{
-		    id: 106964 //action ai
-		    ActionTypeId: 1,   	// Values: 1 | 2 | 3 | 4 | 6 | 11   
-		    // 1 – banner, 2 – modal, 3 –paywall, 4 – inline, 6 – infobox, 11 - newsletter
-		    ArticlesLeft: 1,
-		    ArticlesViewed: 1,
-		    CalculatedZipCode: "M6G",
-		    ConversationId: 103492,
-		    Description: "",
-		    Name: "DESKTOP - HALWAY WARNING",	// Action name
-		    Order: 2,				// Action order on a list of actions to show
-		    UserDefinedData    :    "TestData", //Data defined by user in action settings
-		    What: {		// Action what section data
-		        Html: '', // action HTML
-		        CSS: '', // action CSS
-		        Location: "top",  	// applicable only for banners (actionType: 1). 
-		        // Values: top | bottom
-		        SavedHtmlName: "Popup-centered_b_saved",
-		        Stickyness: "sticky", 	// applicable only for banners (actionType: 1). 
-		        // Values:  sticky | fluid
-		        Type: "1", 		// Values: 1 | 2 | 3 | 4 | 6 | 11; 
-		        // 1 – banner, 2 – modal, 3 –paywall, 4 – inline, 6 – infobox, 11 - newsletter
-		        UserDefinedData: "DimaTestData", //Data defined by user in action settings
-		    },
-		    When: {
-		        Time: {
-		            Delay: "5001",
-		            Repeatable: "1",
-		            RepeatableConv: "1"
-		        }
-		    }, 
-		    Who: {
-		        ScreenSizeCriteria: [
-		            {
-		                Qualifier: "==",
-		                Value: "Desktop"
-		            }
-		        ],
-		        UserStateCriteria: [
-		            {
-		                Value: "Logged Out"
-		            }
-		        ],
-		        ViewsCriteria: [
-		            {
-		                Qualifier: "=="
-		                Val: "3"
-		            }
-		        ]
-		    },
-		    	actionDom: object,	// jquery dom element
-		}
+**Note:** this object has additional fields: 
+`ArticlesLeft` (INT, NULLABLE), _ArticlesViewed_ (INT, NULLABLE), _ZipCodes_ (ARRAY, NULLABLE)
+Also it fired on click on _data-mg2-action=login_. In this case eventData is jquery click event callback argument
 
 ## onActionClosed 
-version added: 1.0
+_version added: 1.0_
 
-Fired every time user close modal/banner/infobox by clicking Close button (x) or dark overlay zone for modals
+Fired every time user closes modal/banner/infobox by clicking Close button (x) or dark overlay zone for modals or using esc button
 
 @ EventData
 * Current Action data object
 
 @ EventData example
 
-		{
-		    id: 106964  //action id
-		    ActionTypeId: 1,   	// Values: 1 | 2 | 3 | 4 | 6 | 11   
-		    // 1 – banner, 2 – modal, 3 –paywall, 4 – inline, 6 – infobox, 11 - newsletter
-		    ArticlesLeft: 1,
-		    ArticlesViewed: 1,
-		    CalculatedZipCode: "M6G",
-		    ConversationId: 103492,
-		    Description: "",
-		    Name: "DESKTOP - HALWAY WARNING",	// Action name
-		    Order: 2,				// Action order on a list of actions to show
-		    UserDefinedData    :    "TestData", //Data defined by user in action settings
-		    What: {		// Action what section data
-		        Html: '', // action HTML
-		        CSS: '', // action CSS
-		        Location: "top",  	// applicable only for banners (actionType: 1). 
-		        // Values: top | bottom
-		        SavedHtmlName: "Popup-centered_b_saved",
-		        Stickyness: "sticky", 	// applicable only for banners (actionType: 1). 
-		        // Values:  sticky | fluid
-		        Type: "1", 		// Values: 1 | 2 | 3 | 4 | 6 | 11; 
-		        // 1 – banner, 2 – modal, 3 –paywall, 4 – inline, 6 – infobox, 11 - newsletter
-		        UserDefinedData: "DimaTestData", //Data defined by user in action settings
-		    },
-		    When: {
-		        Time: {
-		            Delay: "5001",
-		            Repeatable: "1",
-		            RepeatableConv: "1"
-		        }
-		    }, 
-		    Who: {
-		        ScreenSizeCriteria: [
-		            {
-		                Qualifier: "==",
-		                Value: "Desktop"
-		            }
-		        ],
-		        UserStateCriteria: [
-		            {
-		                Value: "Logged Out"
-		            }
-		        ],
-		        ViewsCriteria: [
-		            {
-		                Qualifier: "==",
-		                Val: "3"
-		            }
-		        ]
-		    },
-		    actionDom: object,	// jquery dom element
-		    closeEvent: 'closeButton',	// Values: closeButton | closeSpan | clickOutside | escButton. 
-		    // CloseSpan – link inside template like ‘No, thanks’
-		}
+**Note:** this object has additional fields: 
+`ArticlesLeft` (INT, NULLABLE), `ArticlesViewed` (INT, NULLABLE), `ZipCodes` (ARRAY, NULLABLE), `closeEvent` (STRING, NULLABLE, possible values: closeButton, escButton, clickOutside, closeSpan)
 
-## onButtonClick
- version added: 1.1
+Also it fired on click for mg2 auth system wher login modal collapses. In this case eventData is JQuery event callback argument; closeEvent is not set
 
-Fired every time user click on any element that has an attribute `'data-mg2-action=click'`. By default all buttons and links on ConneXt's templates have this attribute.
-For track these events we can add data-connext-userdefined attribute to elements in action settings, and then check property `UserDefinedDataAttr` in event object.
+## onButtonClick 
+_version added: 1.1_
+
+Fired every time user clicks on any element that has `'data-mg2-action=click'` attribute. By default all buttons and links of ConneXt's templates have this attribute.
+To track these events we can add `data-connext-userdefined` attribute to elements in action settings, and then check property `UserDefinedDataAttr` in event object.
 
 @ EventData
 * ArticlesLeft – articles left to the paywall
 * ArticlesViewed – articles viewed in the conversation
 * ButtonHTML – HTML of clicked element
-* CalculatedZipCode – User’s calculated ZIP
-* DOM event – DOM event object
-* UserDefinedDataAttr – custom data defined on UserDefinedDataAttr attribute
+* ZipCodes – User’s calculated ZIP
+* DOMEvent – DOM event object
+* UserDefinedDataAttr – custom data defined in UserDefinedDataAttr attribute
 
 @ EventData example
+<pre>
+{
+    ArticlesLeft: 0,
+    ArticlesViewed: 4,
+    ButtonHTML: '', //button HTML
+    ZipCodes: ["00000"],//array of zip codes
+    DOMEvent: object, //DOM event object
+    UserDefinedDataAttr: 'Attr data' // data from userdefined-data attribute
+}
+</pre>
 
-		{
-		    ArticlesLeft: 0,
-		    ArticlesViewed: 4,
-		    ButtonHTML: '', //button HTML
-		    CalculatedZipCode: 'M6G',
-		    DOMEvent: object, //DOM event object
-		    UserDefinedDataAttr: 'Attr data' // data from userdefined-data attribute
-		}
+## onNotAuthorized | onAuthorized | onHasAccess
+_version added: 1.0_
 
-## onNotAuthorized | onAuthorized | onHasAccess 
-version added: 1.0
-
-Fired every time when access is been checked (either on Init event or on Log in, Log out)
+Fired every time when access is checked 
 
 @ EventData
-
 * AuthSystem with information about currently used Authentication system
 * MG2AccountData with mg2 user account information
-* AuthProfile with 3rd party account service user profile data (for different 3rd party account service we will be having here different objects)
+* AuthProfile with 3rd party account service user profile data (for different 3rd party account services different objects will return)
 
 @ EventData example
-
-		{
-		    AuthSystem: AUTHSYSTEM, //mg2, auth0, janrain
-		    AuthProfile: object, // 3rd party Account service User profile
-		    MG2AccountData: object // MG2 Account service User profile
-		}
+<pre>
+{
+        AuthSystem: 'Auth0',
+        MG2AccountData: object,
+        AuthProfile: object
+}
+</pre>
 
 ## onHasAccessNotEntitled | onHasNoActiveSubscription 
-version added: 1.8
+_version added: 1.8_
 
-Fired every time when access is being checked (either on Init event or on Log in, Log out)
+Fired every time when access is being checked 
 
 @ EventData
-
 * AuthSystem with information about currently used Authentication system
 * MG2AccountData with mg2 user account information
-* AuthProfile with 3rd party account service user profile data (for different 3rd party account service we will be having here different objects)
+* AuthProfile with 3rd party account service user profile data (for different 3rd party account services different objects will return)
 
 @ EventData example
-
-		{
-		    AuthSystem: AUTHSYSTEM, //mg2, auth0, janrain
-		    AuthProfile: object, // 3rd party Account service User profile
-		    MG2AccountData: object // MG2 Account service User profile
-		}
+<pre>
+{
+    AuthSystem: 'Auth0',
+    MG2AccountData: object,
+    AuthProfile: object
+}
+</pre>
 
 ## onLoggedIn 
-version added: 1.7
+_version added: 1.7_
 
-Fired every time when access has been checked and verified that user is logged in (no matter whether he has access or not)
+Fired every time when access is checked and t user is logged in (no matter whether he has access or not)
 
 @ EventData
 * AuthSystem with information about currently used Authentication system
 * MG2AccountData with mg2 user account information
-* AuthProfile with 3rd party account service user profile data (for different 3rd party account service we will be having here different objects)
+* AuthProfile with 3rd party account service user profile data (for different 3rd party account services different objects will return)
 
 @ EventData example
-
-		{
-		    AuthSystem: 'Auth0',
-		    MG2AccountData: {
-		        "MasterId": "auth0|59943428409f1615164f93d0", // customer registration Id
-		        "IgmRegID": null,	// encoded customer registrationId
-		        "IgmContent": null,
-		        "Subscriptions": [  	// array of linked subscriptions to a registration
-		            {
-		                "AccountId": "13457043204",
-		                "SubscriberMasterId": -1,
-		                "SubscriberStatus": "1	",	// 
-		                "StartDate": "8/16/2017",
-		                "ExpirationDate": "8/19/2017 5:29:45 AM",
-		                "PaperCode": "150",
-		                "ProductDescription": "",
-		                "PublicationName": "",
-		                "EzPayFlag": "",
-		                "FirstName": "Kat",
-		                "LastName": "Mia",
-		                "EmailAddress": "xtest221@mailinator.com",
-		                "PhoneNumber": "6334456634",
-		                "Address1": "740 MEETINGHOUSE RD",
-		                "Address2": "",
-		                "City": "Elkins Park",
-		                "State": "PA",
-		                "PostalCode": "19027",
-		                "SmartOfferSegment": null,	// calculated segment that allows to define list of upgrade / downgrade offers for a specific subscription
-		                "SubscriptionLevel": 1,
-		                "SubscriptionLevelHousehold": 1,	// household level
-		                "PlanDescription": null
-		            }
-		        ],
-		        "DigitalAccess": {
-		            "IsAuthorized": true,
-		            "ProductURL": null,
-		            "AccessLevel": {
-		                "AccessLevelId": 1,
-		                "AccessLevelCode": "Premium",
-		                "AccessLevelDescription": "Premium",
-		                "IsPremium": true,
-		                "IsUpgrade": false,
-		                "IsPurchase": false
-		            },
-		            "Success": true,
-		            "SuccessCode": null,
-		            "Errors": null
-		        },
-		        "UserToken": null
-		    },
-		    AuthProfile: { 	// this is an example of Auth0UserProfile. For different 3rd party account service 		we will be having here different objects
-		        "email": "xtest221@mailinator.com",
-		        "user_metadata": {
-		            " MG2AccountData ": {
-		                "mg2": {
-		                    "account_id": "PHL57043204",
-		                    "active": false,
-		                    "ez_pay": false,
-		                    "level": "1",
-		                    "hh": "1",
-		                    "has_subscription": true
-		                }
-		            },
-		            "picture": "https://s.gravatar.com/avatar/de8cf671e6d752dd1891b51c63fad452?		s=480&r=pg&d=https%3A%2F%2Fcdn.auth0.com%2Favatars%2Fxt.png",
-		            "nickname": "xtest221",
-		            "name": "xtest221@mailinator.com",
-		            "email_verified": true,
-		            "user_id": "auth0|59943428409f1615164f93d0",
-		            "clientID": "qaM1sDGqd4HYHfXoaRtb7wNHL0Y6lqb8",
-		            "identities": [
-		                {
-		                    "user_id": "59943428409f1615164f93d0",
-		                    "provider": "auth0",
-		                    "connection": "Username-Password-Authentication",
-		                    "isSocial": false
-		                }
-		            ],
-		            "updated_at": "2017-08-18T11:56:37.025Z",
-		            "created_at": "2017-08-16T12:01:44.654Z",
-		            "sub": "auth0|59943428409f1615164f93d0"
-		        }
-		    }
-		}
+<pre>
+{
+        AuthSystem: 'Auth0',
+        MG2AccountData: object,
+        AuthProfile: object
+}
+</pre>
 
 ## onAccessTemplateShown 
-version added: 1.9
+_version added: 1.9_
 
-This event fires every time when user opens an access template.
+This event fires every time when access template is displayed.
 
 @ EventData
 * UserIP - Current User IP, 
-* WhitelistSets – all available allowed IPs sets, 
+* WhitelistSets – all available allowed IP list sets, 
 * FoundInWhithelistSet - allowed IP set where User’s IP was found
 
 @ EventData example
-
-		{
-		    WhitelistSets: [],  // all whitelist sets,
-		    FoundInWhithelistSet: object, //where was found IP
-		    UserIP: USER_IP, // calculated user IP,
-		}
+<pre>
+{
+        WhitelistSets: [], // all whitelist sets,
+        FoundInWhithelistSet: object, //where Ip was found 
+        UserIP: USER_IP, // calculated user IP,
+}
+</pre>
 
 ## onAccessTemplateClosed 
-version added: 1.9
+_version added: 1.9_
 
 This event fires every time when user closes an access template.
 
 @ EventData
 * UserIP - Current User IP, 
 * WhitelistSets – all available allowed IPs sets, 
-* FoundInWhithelistSet - allowed IP set where User’s IP was found
+* FoundInWhithelistSet - allowed IP sets where User’s IP was found
 * closeEvent- determines the way how AccessTemplate was closed
 
 @ EventData example
-
-		{
-		    WhitelistSets: [],  // all whitelist sets,
-		    FoundInWhithelistSet: object, //where was found IP
-		    UserIP: USER_IP, // calculated user IP,
-		    closeEvent: 'closeButton',	// Values: closeButton | closeSpan | clickOutside | escButton. 
-		}
+<pre>
+{
+        WhitelistSets: [], // all whitelist sets,
+        FoundInWhithelistSet: object, //where IP was found 
+        UserIP: USER_IP, // calculated user IP,
+        closeEvent: 'closeButton',	// Values: closeButton  | clickOutside | escButton. 
+}
+</pre>
 
 ## onAccessGranted 
-version added: 1.9
+_version added: 1.9_
 
-This event fires every time when user gets access.
+This event fires every time when user gets access in Allowed ip list set.
 
 @ EventData
 * Success message and status code
 
 @ EventData example
-
-		{
-		    message: ‘Success! Now you have full access’,  // success message,
-		    status: 200, //status code
-		}
+<pre>
+{
+        message: ‘Success! Now you have full access’,  // success message,
+        status: 200, //status code
+}
+</pre>
 
 ## onAccessDenied 
-version added: 1.9
+_version added: 1.9_
 
-This event fires every time when user doesn’t get access.
+This event fires every time user has access denied by an Allowed Ip list set modal.
 
 @ EventData
 * Error message and status code
 
 @ EventData example
-
-		{
-		    message: ‘Any error message’,  // error message,
-		    status: 400, //status code
-		}
+<pre>
+{
+        message: ‘Any error message’,  // error message,
+        status: 400, //status code
+}
+</pre>
 
 ## onActivationFormShown 
-version added: 1.11
+_version added: 1.11_
 
-Fired after activation form will be shown. 
+Fired when an  activation form is displayed. 
 
 @EventData
 * ActivationSettings
 
 @EventData example
-
-		{
-		    ActivationSettings: {
-		        ActivationFormHtml: ‘’,         // Activation form html
-		        ActivationFormName: ‘Activate’, // Activation form name
-		        IsActivationOnly: true          // Type of configuration
-		    }
-		}
+<pre>
+{
+        ActivationSettings: {
+                ActivationFormHtml: ‘’,         // Activation form html
+                ActivationFormName: ‘Activate’, // Activation form name
+                IsActivationOnly: true          // Type of configuration
+        }
+}                
+</pre>
 
 ## onActivationLoginStepShown 
-version added: 1.11
+_version added: 1.11_
 
-Fired, when we are in login/register modal. 
+Fired when user sees a Login step on the Activation modal 
 
 @EventData
 * ActivationSettings
 
 @EventData example
-
-		{
-		    ActivationSettings: {
-		        ActivationFormHtml: ‘’,         // Activation form html
-		        ActivationFormName: ‘Activate’, // Activation form name
-		        IsActivationOnly: true          // Type of configuration
-		    }
-		}
+<pre>
+{
+        ActivationSettings: {
+                ActivationFormHtml: ‘’,         // Activation form html
+                ActivationFormName: ‘Activate’, // Activation form name
+                IsActivationOnly: true          // Type of configuration
+        }
+}                
+</pre>
 
 ## onActivationLoginStepClosed 
-version added: 1.11
+_version added: 1.11_
 
-This event fires every time when user closes an activation template on the ‘Authenticate’ step.
+This event fires every time when user closes an activation login step.
 
 @EventData
 * ActivationSettings
 * closeEvent
 
 @EventData example
-
-		{
-		    ActivationSettings: {
-		        ActivationFormHtml: ‘’,         // Activation form html
-		        ActivationFormName: ‘Activate’, // Activation form name
-		        IsActivationOnly: true          // Type of configuration
-		    },
-		    closeEvent: 'closeButton',	// Values: closeButton | clickOutside | escButton. 
-		}                
+<pre>
+{
+        ActivationSettings: {
+                ActivationFormHtml: ‘’,         // Activation form html
+                ActivationFormName: ‘Activate’, // Activation form name
+                IsActivationOnly: true          // Type of configuration
+        },
+        closeEvent: 'closeButton',	// Values: closeButton | clickOutside | escButton. 
+}                
+</pre>
 
 ## onActivationLinkStepShown 
-version added: 1.11
+_version added: 1.11_
 
-Fired, when we are in link workflow. 
+Fired when user sees Activation step. 
 
 @EventData
 * ActivationSettings
 
 @EventData example
-
-		{
-		    ActivationSettings: {
-		        ActivationFormHtml: ‘’,         // Activation form html
-		        ActivationFormName: ‘Activate’, // Activation form name
-		        IsActivationOnly: true          // Type of configuration
-		    }
-		}
+<pre>
+{
+        ActivationSettings: {
+                ActivationFormHtml: ‘’,         // Activation form html
+                ActivationFormName: ‘Activate’, // Activation form name
+                IsActivationOnly: true          // Type of configuration
+        }
+}              
+</pre>
 
 ## onActivationLinkStepClosed 
-version added: 1.11
+_version added: 1.11_
 
 This event fires every time when user closes an activation template on the ‘Activate’ step.
 
@@ -604,20 +377,21 @@ This event fires every time when user closes an activation template on the ‘Ac
 * closeEvent
 
 @EventData example
+<pre>
+{
+        ActivationSettings: {
+                ActivationFormHtml: ‘’,         // Activation form html
+                ActivationFormName: ‘Activate’, // Activation form name
+                IsActivationOnly: true          // Type of configuration
+        },
+        closeEvent: 'closeButton',	// Values: closeButton | clickOutside | escButton. 
+}              
+</pre>
 
-		{
-		    ActivationSettings: {
-		        ActivationFormHtml: ‘’,         // Activation form html
-		        ActivationFormName: ‘Activate’, // Activation form name
-		        IsActivationOnly: true          // Type of configuration
-		    },
-		     closeEvent: 'closeButton',	// Values: closeButton | clickOutside | escButton. 
-		}
+## onActivationLinkStepSubmitted 
+_version added: 1.11_
 
-## onActivationLinkStepSubmitted
-vrsion added: 1.11
-
-Fired when verification of an account started.
+Fired when Activation step was submitted
 
 @EventData
 * ActivateBy,
@@ -625,24 +399,25 @@ Fired when verification of an account started.
 * Payload
 
 @EventData example
+<pre>
+{
+        ActivateBy: ‘ActivateByAccountNumber’
+        ActivationSettings: {
+                ActivationFormHtml: ‘’,         // Activation form html
+                ActivationFormName: ‘Activate’, // Activation form name
+                IsActivationOnly: true          // Type of configuration
+        },
+        Payload: {
+                AccountNumber: ‘1111’,
+                LastName: ‘Name’,
+                SearchOption: ‘ActivateByAccountNumber’,
+                customRegId: ‘1234’
+        }
+}                
+</pre>
 
-		{
-		    ActivateBy: ‘ActivateByAccountNumber’
-		    ActivationSettings: {
-		        ActivationFormHtml: ‘’,         // Activation form html
-		        ActivationFormName: ‘Activate’, // Activation form name
-		        IsActivationOnly: true          // Type of configuration
-		    },
-		    Payload: {
-		        AccountNumber: ‘1111’,
-		        LastName: ‘Name’,
-		        SearchOption: ‘ActivateByAccountNumber’,
-		        customRegId: ‘1234’
-		    }
-		}
-
-## onActivationLinkSuccessStepShown
-version added: 1.11
+## onActivationLinkSuccessStepShown 
+_version added: 1.11_
 
 Fired when verification of an account was completed successfully.
 
@@ -652,19 +427,20 @@ Fired when verification of an account was completed successfully.
 * Response
 
 @EventData example
+<pre>
+{
+        ActivateBy: ‘ActivateByAccountNumber’
+        ActivationSettings: {
+                ActivationFormHtml: ‘’,         // Activation form html
+                ActivationFormName: ‘Activate’, // Activation form name
+                IsActivationOnly: true          // Type of configuration
+        },
+        Response: {}                        // Ressponse from the server
+}        
+</pre>
 
-		{
-		    ActivateBy: ‘ActivateByAccountNumber’
-		    ActivationSettings: {
-		        ActivationFormHtml: ‘’,         // Activation form html
-		        ActivationFormName: ‘Activate’, // Activation form name
-		        IsActivationOnly: true          // Type of configuration
-		    },
-		    Response: {}                        // Ressponse from the server
-		}
-
-## onActivationLinkSuccessStepClosed 
-version added: 1.11
+## onActivationLinkSuccessStepClosed
+_version added: 1.11_
 
 This event fires every time when user closes an activation template on the ‘Success’ step.
 
@@ -674,21 +450,22 @@ This event fires every time when user closes an activation template on the ‘Su
 * ActivateStatus
 
 @EventData example
-
-		{
-		    ActivationSettings: {
-		        ActivationFormHtml: ‘’,         // Activation form html
-		        ActivationFormName: ‘Activate’, // Activation form name
-		        IsActivationOnly: true          // Type of configuration
-		    },
-		     closeEvent: 'closeButton',	// Values: closeButton | clickOutside | escButton. 
-		     ActivateStatus: 'success'
-		}
+<pre>
+{
+        ActivationSettings: {
+                ActivationFormHtml: ‘’,         // Activation form html
+                ActivationFormName: ‘Activate’, // Activation form name
+                IsActivationOnly: true          // Type of configuration
+        },
+        closeEvent: 'closeButton',	    // Values: closeButton | clickOutside | escButton. 
+        ActivateStatus: 'success'
+}              
+</pre>
 
 ## onActivationLinkErrorStepShown 
-version added: 1.11
+_version added: 1.11_
 
-Fired when verification of an account was completed with errors.
+Fired when verification of an account was not completed due to the errors.
 
 @EventData
 * ActivateBy
@@ -696,21 +473,22 @@ Fired when verification of an account was completed with errors.
 * Response
 
 @EventData example
-              
-		{
-		    ActivateBy: ‘ActivateByAccountNumber’
-		    ActivationSettings: {
-		        ActivationFormHtml: ‘’,         // Activation form html
-		        ActivationFormName: ‘Activate’, // Activation form name
-		        IsActivationOnly: true          // Type of configuration
-		    },
-		    Response: {}                        // Response from the server
-		}
+<pre>
+{
+        ActivateBy: ‘ActivateByAccountNumber’
+        ActivationSettings: {
+                ActivationFormHtml: ‘’,         // Activation form html
+                ActivationFormName: ‘Activate’, // Activation form name
+                IsActivationOnly: true          // Type of configuration
+        },
+        Response: {}                        // Response from the server
+}                
+</pre>
 
 ## onActivationLinkErrorStepClosed 
-version added: 1.11
+_version added: 1.11_
 
-This event fires every time when user closes an activation template on the ‘Fail’ step.
+This event fires every time when user closes an activation template on the ‘Error’ step.
 
 @EventData
 * ActivationSettings
@@ -718,275 +496,106 @@ This event fires every time when user closes an activation template on the ‘Fa
 * ActivateStatus
 
 @EventData example
-                
-		{
-		    ActivationSettings: {
-		        ActivationFormHtml: ‘’,         // Activation form html
-		        ActivationFormName: ‘Activate’, // Activation form name
-		        IsActivationOnly: true          // Type of configuration
-		    },
-		     closeEvent: 'closeButton',	// Values: closeButton | clickOutside | escButton. 
-		     ActivateStatus: 'error'
-		}
+<pre>
+{
+        ActivationSettings: {
+                ActivationFormHtml: ‘’,         // Activation form html
+                ActivationFormName: ‘Activate’, // Activation form name
+                IsActivationOnly: true          // Type of configuration
+        },
+        closeEvent: 'closeButton',	// Values: closeButton | clickOutside | escButton. 
+        ActivateStatus: 'error'    //’undefined’ when fired in ‘backToActivate’ Step
+}              
+</pre>
 
-## OnActivationFormClosed 
-version added: 1.11
+## onActivationFormClosed 
+_version added: 1.11_
 
-This event fires every time when user closes an activation template.
+This event fires every time when user closes an activation template on any step.
 
 @EventData
 * ActivationSettings
+* ActivateStatus
 * closeEvent
 
 @EventData example
-              
-		{
-		    ActivationSettings: {
-		        ActivationFormHtml: ‘’,         // Activation form html
-		        ActivationFormName: ‘Activate’, // Activation form name
-		        IsActivationOnly: true          // Type of configuration
-		    },
-		     closeEvent: 'closeButton',	// Values: closeButton | clickOutside | escButton. 
-		}
-
+<pre>
+{
+        ActivationSettings: {
+                ActivationFormHtml: ‘’,         // Activation form html
+                ActivationFormName: ‘Activate’, // Activation form name
+                IsActivationOnly: true          // Type of configuration
+        },
+        closeEvent: 'closeButton',	// Values: closeButton | clickOutside | escButton. 
+        ActivateStatus : ‘’
+}
+</pre>            
 
 ## onFlittzPaywallShown 
-version added: 1.3
+_version added: 1.3_
 
-This event fires every time when Flittz  appears on the screen
+This event fires every time when Flittz modal appears on the screen
+
 @ EventData
 * Current Action data object
 
 @ EventData example
 
-		{
-		    id: 106964 //action ai
-		    ActionTypeId: 1,   	// Values: 1 | 2 | 3 | 4 | 6 | 11   
-		    // 1 – banner, 2 – modal, 3 –paywall, 4 – inline, 6 – infobox, 11 - newsletter
-		    ArticlesLeft: 1,
-		    ArticlesViewed: 1,
-		    CalculatedZipCode: "M6G",
-		    ConversationId: 103492,
-		    conversation: object, 	// Current conversation
-		    viewCount: 1,
-		    hasFlittz: true, // ConneXt option ‘integrateFlittz’
-		    Description: "",
-		    Name: "DESKTOP - HALWAY WARNING",	// Action name
-		    Order: 2,				// Action order on a list of actions to show
-		    UserDefinedData    :    "TestData", //Data defined by user in action settings
-		    What: {		// Action what section data
-		        Html: '', // action HTML
-		        CSS: '', // action CSS
-		        Location: "top",  	// applicable only for banners (actionType: 1). 
-		        // Values: top | bottom
-		        SavedHtmlName: "Popup-centered_b_saved",
-		        Stickyness: "sticky", 	// applicable only for banners (actionType: 1). 
-		        // Values:  sticky | fluid
-		        Type: "1", 		// Values: 1 | 2 | 3 | 4 | 6 | 11; 
-		        // 1 – banner, 2 – modal, 3 –paywall, 4 – inline, 6 – infobox, 11 - newsletter
-		        UserDefinedData: "DimaTestData", //Data defined by user in action settings
-		    },
-		    When: {
-		        Time: {
-		            Delay: "5001",
-		            Repeatable: "1",
-		            RepeatableConv: "1"
-		        }
-		    }, 
-		    Who: {
-		        ScreenSizeCriteria: [
-		            {
-		                Qualifier: "==",
-		                Value: "Desktop"
-		            }
-		        ],
-		        UserStateCriteria: [
-		            {
-		                Value: "Logged Out"
-		            }
-		        ],
-		        ViewsCriteria: [
-		            {
-		                Qualifier: "=="
-		                Val: "3"
-		            }
-		        ]
-		    },
-		    	actionDom: object,	// jquery dom element
-		}
+**Note:** this object has additional fields: 
+`ArticlesLeft` (INT, NULLABLE), `ArticlesViewed` (INT, NULLABLE), `ZipCodes` (ARRAY, NULLABLE), `conversation`, `hasFlittz` (Boolean, nullable)
 
-## onFlittzPaywallClosed
-version added: 1.7
+## onFlittzPaywallClosed 
+_version added: 1.7_
 
-This event fires every time when user closes Flittz by clicking Close button (x) or dark overlay zone for modals
+This event fires every time when Flittz modal is closed
 
 @ EventData
-* Conversation - Current Conversation data object
-* viewCount – Article View Count
-* hasFlittz- an option whether we are integrated with Flittz
-* Current Action DOM
+*conversation - Current Conversation data object
+*viewCount – Article View Count
+*hasFlittz- an option whether we are integrated with Flittz
+*Current Action DOM
 
 @ EventData example
-
-		{
-		    conversation: object, 	// Current conversation
-		    viewCount: 1,
-		    hasFlittz: true, // ConneXt option ‘integrateFlittz’
-		    actionDom: object,	// jquery dom element
-		}
+<pre>
+{
+        conversation: object, 	// Current conversation
+        viewCount: 1,
+        hasFlittz: true, // ConneXt option ‘integrateFlittz’
+        actionDom: object,	// jquery dom element
+}
+</pre>
 
 ## onFlittzButtonClick 
-version added: 1.1
+_version added: 1.1_
 
-This event fires every time when user clicks on a Flittz button
+This event fires every time when user clicks any Flittz button
 
 @ EventData
 * Current Action data object
 
 @ EventData example
 
-		{
-		    id: 106964 //action ai
-		    ActionTypeId: 1,   	// Values: 1 | 2 | 3 | 4 | 6 | 11   
-		    // 1 – banner, 2 – modal, 3 –paywall, 4 – inline, 6 – infobox, 11 - newsletter
-		    ArticlesLeft: 1,
-		    ArticlesViewed: 1,
-		    CalculatedZipCode: "M6G",
-		    ConversationId: 103492,
-		    Conversation: object, 	// Current conversation
-		    viewCount: 1,
-		    hasFlittz: true, // ConneXt option ‘integrateFlittz’
-		    Description: "",
-		    Name: "DESKTOP - HALWAY WARNING",	// Action name
-		    Order: 2,				// Action order on a list of actions to show
-		    UserDefinedData    :    "TestData", //Data defined by user in action settings
-		    What: {		// Action what section data
-		        Html: '', // action HTML
-		        CSS: '', // action CSS
-		        Location: "top",  	// applicable only for banners (actionType: 1). 
-		        // Values: top | bottom
-		        SavedHtmlName: "Popup-centered_b_saved",
-		        Stickyness: "sticky", 	// applicable only for banners (actionType: 1). 
-		        // Values:  sticky | fluid
-		        Type: "1", 		// Values: 1 | 2 | 3 | 4 | 6 | 11; 
-		        // 1 – banner, 2 – modal, 3 –paywall, 4 – inline, 6 – infobox, 11 - newsletter
-		        UserDefinedData: "DimaTestData", //Data defined by user in action settings
-		    },
-		    When: {
-		        Time: {
-		            Delay: "5001",
-		            Repeatable: "1",
-		            RepeatableConv: "1"
-		        }
-		    }, 
-		    Who: {
-		        ScreenSizeCriteria: [
-		            {
-		                Qualifier: "==",
-		                Value: "Desktop"
-		            }
-		        ],
-		        UserStateCriteria: [
-		            {
-		                Value: "Logged Out"
-		            }
-		        ],
-		        ViewsCriteria: [
-		            {
-		                Qualifier: "=="
-		                Val: "3"
-		            }
-		        ]
-		    },
-		    ButtonArgs: obj, // dom event
-		    ActionDom: object, // jquery dom element
-		}
+**Note:** this object has additional fields: 
+`viewCount` (INT, NULLABLE), `conversation`, `hasFlittz` (Boolean, nullable)
 
 ## onRun 
-version added: 1.10
+_version added: 1.10_
 
-This event fires every time when function Connext.Run() is called
+This event fires every time when function `Connext.Run()` is called
 
 @ EventData – empty
 
 ## onFinish 
-version added: 1.10
+_version added: 1.10_
 
 This event fires when Connext finished work 
 
 @ EventData – empty
 
+## onNewsdayButtonClick 
+_version added: 1.12_
 
-## onLoginShown 
-version added: 1.14
+Fired every time user clicks on any element that has an attribute `'data-mg2-action=”click-Newsday”'`.
 
-This event fires every time when Login modal appears on the screen
-
-@ EventData
-* LoginModalHtml - HTML of login modal
-* LoginModalId – ID of login modal
-* LoginModalName – Name of login modal
-* jQueryElement – jQuery element
-
-@ EventData example
-   
-		{
-		    LoginModalHtml: "", // modal html
-		    LoginModalId: 1173, // modal id
-		    LoginModalName: "Login-form_d", // modal name
-		    jQueryElement: obj // jQuery element
-		}
-
-## onLoginClosed 
-version added: 1.14
-
-This event fires every time when user closes login modal 
-
-@ EventData
-* LoginModalHtml - HTML of login modal
-* LoginModalId – ID of login modal
-* LoginModalName – Name of login modal
-* jQueryElement – jQuery element
-* closeEvent – reason of the closing
-
-@ EventData example
-
-		{
-		    LoginModalHtml: "", // modal html
-		    LoginModalId: 1173, // modal id
-		    LoginModalName: "Login-form_d", // modal name
-		    jQueryElement: obj, // jQuery element
-		    closeEvent: 'closeButton', // Values: closeButton | clickOutside | escButton. 
-		}
-
-## onLoginSuccess 
-version added: 1.14
-
-Fired when login was completed successfully.
-
-@ EventData
-* AuthSystem with information about currently used Authentication system
-* MG2AccountData with mg2 user account information
-* AuthProfile with 3rd party account service user profile data (for different 3rd party account service we will be having here different objects)
-
-@ EventData example
-
-		{
-		    AuthSystem: AUTHSYSTEM, //mg2, auth0, janrain
-		    AuthProfile: object, // 3rd party Account service User profile
-		    MG2AccountData: object // MG2 Account service User profile
-		}
-
-## onLoginError 
-version added: 1.14
-
-Fired when login was failed.
-
-@ EventData
-* ErrorMessage - A message about error
-
-@ EventData example
-
-		{
-		    ErrorMessage: ‘string’, //error message
-		}
+@ EventData – Jquery eventData extended with actionId
+	

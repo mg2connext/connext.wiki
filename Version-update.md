@@ -37,14 +37,17 @@ Some user data to select events, Ability for users to pass their own data to sho
 Newsletter Widget Integration, Showing Close Links, Resize Images in your Templates, User Defined Data Attribute, New Fonts in the Admin – Lato & Gotham Narrow, Easier ZIP Code Parameters, Mini Templates now reflect any saved changes to the template were added for Admin.
 
 Compatibility with Auth0 v8+, Populating the Auth0 Profile when logged in by SSO, Anonymous User IDs, Load ConneXt with a promise, Check for user status changes on every page load, Enhancement of onButtonClick event, New events – onAccessTemplateShown and onAccessTemplateClosed, Supported Public Javascript Methods were added for Plugin.
-[Release Notes](https://markg2.sharepoint.com/:w:/g/products/ConneXt/EThojJv6x35IuLVRCs9MPZYB5ssAFIassJVtW43ef8U2Ng)
+[Release Notes](https://markg2.sharepoint.com/:w:/g/products/Eb1aAmcTmfxHu-Jt8R_R58wB6DWS69kmPBCYfEFkXWNwmg?e=lPLH7S)
 
 ## Version 1.12
 Activation Flow, Save as new, BusinessExport, Editable Login Template, ability to deactivate DM and campaigns, Name for knows users, Conversation Filters, url mask qualifier, different templates based on device type, support auth0 8+, mobile preview, Activatino Only flow, Allow  multiple promises. New events – onRun, onFinish, onAccessGranted, onAccessDenied, onActivationFormShown, onActivationLoginStepShown, onActivationLoginStepClosed, onActivationLinkStepShown, onActivationLinkStepClosed, onActivationLinkStepSubmitted, onActivationLinkSuccessStepShown, onActivationLinkSuccessStepClosed, onActivationLinkErrorStepShown, onActivationLinkErrorStepClosed, onActivationFormClosed. 
-[Release Notes](https://markg2.sharepoint.com/:w:/g/products/ConneXt/EU5OrmgX6i9Dq7mKR3YVDgsBiyO5aFhkAdHC_DacJeRxwg)
+[Release Notes](https://markg2.sharepoint.com/:w:/g/products/EePjiIl1btlOkL-F_Q5c0VsBif336BpQ0FeY2U3PYc5sSQ?e=PEViel)
 
 ## Version 1.13
-[Release Notes](https://markg2.sharepoint.com/:w:/g/products/ConneXt/ER0LDAB7rVZJmONLRlUnEMcBzeeKRC9D-WaKS3jn-66CzA)
+[Release Notes](https://markg2.sharepoint.com/:w:/g/products/ESrM9nadsJhIt7kvjXmKCdsBeDGX5hXER2ncgq-bRgWYWA?e=Meyyqx)
 
 ## Version 1.14
-[Release Notes](https://markg2.sharepoint.com/:w:/g/products/ConneXt/ERYeoQHtlSNCuF-VnMRKYEABHH3O66_ERHWroEVh1GycMw)
+[Release Notes](https://markg2.sharepoint.com/:w:/g/products/EYVoCJHPPiNHlf_JiaJ9hTYBwD9mxtY1BF2YsvobN6H7Dw?e=J6hQFt)
+
+## Version 1.15
+[Release Notes](https://markg2.sharepoint.com/:w:/g/products/EWG_i9lEv0lGlmgCWCX1iKIBUauGRoOBswItwmgJb5TjoA?e=TpKKxp)

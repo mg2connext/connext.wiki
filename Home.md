@@ -1,1 +1,6 @@
 Welcome to the ConneXt wiki!
+Documentation by versions: 
+### [v1.12](https://github.com/mg2connext/connext/wiki/v1.12)
+### [v1.14](https://github.com/mg2connext/connext/wiki/v1.14)
+### [v1.15](https://github.com/mg2connext/connext/wiki/v1.15)
+### [v1.17](https://github.com/mg2connext/connext/wiki/v1.17)

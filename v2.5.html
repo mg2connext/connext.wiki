@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>v2.5.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: "Segoe WPC", "Segoe UI", "SFUIText-Light", "HelveticaNeue-Light", sans-serif, "Droid Sans Fallback";
+	font-size: 14px;
+	padding: 0 12px;
+	line-height: 22px;
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	color: #4080D0;
+	text-decoration: none;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+h1 code,
+h2 code,
+h3 code,
+h4 code,
+h5 code,
+h6 code {
+	font-size: inherit;
+	line-height: auto;
+}
+
+a:hover {
+	color: #4080D0;
+	text-decoration: underline;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left: 5px solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 14px;
+	line-height: 19px;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+.mac code {
+	font-size: 12px;
+	line-height: 18px;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+/** Theming */
+
+.vscode-light,
+.vscode-light pre code {
+	color: rgb(30, 30, 30);
+}
+
+.vscode-dark,
+.vscode-dark pre code {
+	color: #DDD;
+}
+
+.vscode-high-contrast,
+.vscode-high-contrast pre code {
+	color: white;
+}
+
+.vscode-light code {
+	color: #A31515;
+}
+
+.vscode-dark code {
+	color: #D7BA7D;
+}
+
+.vscode-light pre:not(.hljs),
+.vscode-light code > div {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre:not(.hljs),
+.vscode-dark code > div {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre:not(.hljs),
+.vscode-high-contrast code > div {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+.vscode-light blockquote,
+.vscode-dark blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.vscode-high-contrast blockquote {
+	background: transparent;
+	border-color: #fff;
+}
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family:  "Meiryo", "Segoe WPC", "Segoe UI", "SFUIText-Light", "HelveticaNeue-Light", sans-serif, "Droid Sans Fallback";
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+</head>
+<body>
+<h1 id="connext-documentation-v25">ConneXt Documentation v2.5</h1>
+<h2 id="table-of-contents">Table of contents</h2>
+<p><a href="#installation"><strong>Installation</strong></a> <br><br>
+<a href="#options"><strong>Options</strong></a> <br><br>
+<a href="#public-methods-&amp;-properties"><strong>Public Methods &amp; Properties</strong></a> <br><br>
+<a href="#events"><strong>Events</strong></a> <br><br>
+<a href="#other-requirements"><strong>Other requirements</strong></a> <br><br>
+<a href="#how-to"><strong>How to</strong></a> <br><br>
+<a href="#objects-details"><strong>OBJECTS DETAILS</strong></a> <br></p>
+<h1 id="installation">Installation</h1>
+<h2 id="initializing">Initializing</h2>
+<p>The initialization code should be executed when content of the page is loaded.<br>
+To get code of initialization connext  contact please with your project manager.</p>
+<p>Here is an example of initialization object:</p>
+<pre><code>		siteCode: SITECODE,
+		configCode: CONFIGCODE,   	
+		environment: ENVIRONMENT,
+		attr: ATTR, // not required, verify with MG2 whether need to define it
+		settingsKey: KEY, // not required, verify with MG2 whether need to define it
+		debug: false, // not required, set to true if you want to show debug panel and enable console logging
+		integrateFlittz: false, // not required, set to true if you want to integrate with Flittz easily
+		silentmode: false, // not required, define it for a special mode, waiting till someone will manually start Connext with 'Connext.Run();'
+		authSettings: {	// not required, define it for 3rd party account services, see more details under authSettings description below
+			auth0Lock: AUTH0_LOCK_OBJECT,
+			domain: DOMAIN
+		},
+		runSettings: {	// not required, define it for promise resolve based Connext start
+			runPromise: PROMISE_OBJECT,
+			runOffset: 0,
+			onRunPromiseResolved: function() {
+				console.info('Promise resolved')
+			},
+			onRunPromiseRejected: function() {
+				console.info('Promise rejected');
+			}
+		},	
+		//below section of callbacks is not required, you can leave any of that callback
+		publicEventHandlers: {
+			onInit: function (e) { },
+			onMeterLevelSet: function (e) {
+				console.info('onMeterLevelSet.Callback', e);	
+			},
+			NameOfEvent: function (e) {
+				//some JS code
+			},
+		}
+</code></pre>
+<h1 id="options">Options</h1>
+<p>In the example below you can see that comma-separated as a JS-object should (Options object) be passed to Connext Init method, it should be comma-separated as a JS-object. Options object has the following properties:</p>
+<h3 id="sitecode">siteCode</h3>
+<p><em>Version added: 1.0</em></p>
+<p>This is your siteCode which will be provided by your Project Manager. Site code is required: if it is not included or invalid, Connext will not initialize.</p>
+<h3 id="configcode">configCode</h3>
+<p><em>Version added: 1.0</em></p>
+<p>This is the configuration code that will be used to get all your settings from the Admin. You can get a list of your configCodes by logging into the Admin and clicking on ‘Configurations’  tab.</p>
+<h3 id="silentmode">silentmode</h3>
+<p><em>Version added: 1.0</em></p>
+<p>Not required. Default: false. If Silent Mode is true Connext will not be initialized until you run method &quot;Connext.Run()&quot;</p>
+<h3 id="environment">environment</h3>
+<p><em>Version added: 1.0</em></p>
+<p>Not required. Default: prod. This option sets current environment. If these options aren't set plugin will try to find environment in the Site URL. If it is not found in the Site URL-  'prod' will be set by default. Environment determines current DB and admin site. Environments:</p>
+<ul>
+<li>'stage' (site- stage-CLIENT-admin.mg2connext.com)</li>
+<li>'prod' (site- CLIENT-admin.mg2connext.com)</li>
+</ul>
+<h3 id="attr">attr</h3>
+<p><em>Version added: 1.3</em></p>
+<p>Not required. This option sets up current attributeSet. If you have one configuration for a number of sites, you can set dynamic variables (attributes) in your templates. This code indicates which value should be used for the attribute on a particular site. If the parameter is not specified, ConneXt will use a default attribute value.</p>
+<h3 id="settingskey">settingsKey</h3>
+<p><em>Version added: 1.3</em></p>
+<p>Not required. This option indicates a specific system settings for a particular site. (In case if you use only one siteCode to set up a number of other sites and these sites use different system settings (ex. different account services), this parameter determines which settings should be used</p>
+<h3 id="authsettings">authSettings</h3>
+<p><em>Version added: 1.7</em></p>
+<p>Not required. This option is required only if you want to use 3rd party Account service to manage Authentication/Authorization on Connext (for example Auth0)</p>
+<p>We are setting here 2 parameters:</p>
+<ul>
+<li>auth0Lock – Instance of Auth0Lock component. Will provide the ability to trigger from Connext initialized on a page customized lock component.</li>
+<li>domain – (string) Domain of auth0 instance. Example – ‘mg2-connext-dev.auth0.com’. It can be found in auth0 admin’s page. (https://manage.auth0.com)</li>
+</ul>
+<p><strong>Important!</strong> In order to support Auth0 SSO and Lock component both auth0Lock and domain parameters must be passed.</p>
+<h3 id="runsettings">runSettings</h3>
+<p><em>Version added: 1.10</em></p>
+<p>Not required. This option exposes specific settings to run the plugin.</p>
+<p>We are setting 4 parameters here:</p>
+<ul>
+<li>runPromise –  third-party Promise object, based on which Resolve/Reject Connext should start.<br>
+It is supposed to be used if we want Connext to start after any initial process finished;</li>
+<li>onRunPromiseResolved –  callback, which is called when runPromise is Resolved (by default internally Connext.Run() is executed).</li>
+<li>onRunPromiseRejected – callback, which is called when runPromise is Rejected;</li>
+<li>runOffset - time offset in milliseconds after which Connext will run in any case (in case if Promise for some reason did not finish its work);</li>
+</ul>
+<p><strong>NOTE</strong>: default runOffset is equal to 5000 ms.</p>
+<p><strong>NOTE</strong>: In case if Connext was already initialized based on runPromise Resolved (before runOffset happened), and then we try to initialize it after runOffset, Connext will NOT be initialized twice.</p>
+<p><strong>NOTE</strong>: in case if we have runOffset we will call to function Connext.Run even if we don't have runPromise.</p>
+<h3 id="integrateflittz">integrateFlittz</h3>
+<p><em>Version added: 1.10</em></p>
+<p>Not required. This option allows to integrate with Flittz.</p>
+<h3 id="debug">debug</h3>
+<p><em>Version added: 1.0</em></p>
+<p>This enables or disables debugging in the console. This should only be turned on if there are any issues, since logging in the console can decrease performance.</p>
+<p><strong>NOTE</strong>: This is only for the debug messages, all errors and exceptions are displayed in the console regardless of this setting.</p>
+<h3 id="publiceventhandlers">PublicEventHandlers</h3>
+<p><em>Version added: 1.15</em></p>
+<p>A list of handlers of events. That option allows to subscribe on any public event (including the Context events). Connext is catching native JS events on “document” object.</p>
+<p>Example of initialization code:</p>
+<pre><code>$(document).ready(function () {
+	var mg2Connext = Connext.init({
+		siteCode: SITECODE,
+		configCode: CONFIGCODE,   	
+		publicEventHandlers: {
+			NameOfEvent: function (eventData) {
+				//js code
+			},
+			onInit: function (e) { },
+			onMeterLevelSet: function (e) {
+				console.info('onMeterLevelSet.Callback', e);
+			},
+		}
+	});
+});			 
+</code></pre>
+<p>Example of event trigger:</p>
+<pre><code>//for old versions of browsers  
+//https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent
+//https://developer.mozilla.org/en-US/docs/Web/API/Event
+var event = document.createEvent('Event');
+event.initEvent('EventName', eventData, true);
+
+//for new version of browser 
+var event = new Event('EventName');
+document.dispatchEvent(event);
+</code></pre>
+<p></p>
+<h1 id="public-methods-properties">Public Methods &amp; Properties</h1>
+<p>ConneXt has a list of public methods that you can use:</p>
+<h3 id="closetemplates">CloseTemplates()</h3>
+<p>Method closes all Connext templates (modals, inlines, paywalls, info-boxes and etc.)</p>
+<pre><code>Connext.CloseTemplates()
+</code></pre>
+<p>Doesn’t have a response</p>
+<h3 id="run">Run()</h3>
+<p>Method runs Connext initialization, if initCondition is false</p>
+<pre><code>Connext.Run(runReason)
+</code></pre>
+<p>Doesn’t have a response</p>
+<p>runReason: string, optional <br><br>
+Version added: 1.15. <br><br>
+Message with reason of calling Run method.</p>
+<p>Example:</p>
+<pre><code>Connext.Run(“Authentication status has changed”)
+</code></pre>
+<h3 id="displayname">DisplayName</h3>
+<p>Property returns display name of plugin  - ‘ConneXt’</p>
+<pre><code>Connext.DisplayName
+</code></pre>
+<p><strong>Response structure:</strong></p>
+<pre><code>&quot;ConneXt&quot;
+
+Type: STRING
+Can be null: NO
+</code></pre>
+<h3 id="getoptions">GetOptions()</h3>
+<p>This method returns Connext initialization options merged with default options of a plugin</p>
+<pre><code>Connext.GetOptions()
+</code></pre>
+<p><strong>Response structure:</strong></p>
+<pre><code>
+Attr:"set1"          				// see <a href="#attr">details</a>
+ConfigCode:"MG2CONFIGCODE" 			// see <a href="#configcode">details</a>
+ConfigSettings: object 					// see <a href="#settings">details</a>
+CurrentMeterLevelId:2	//current MeterLevelId. This value is filling during connext workflow
+Debug:false				// see <a href="#debug">details</a>
+Environment:"prod"				// see <a href="#environment">details</a>
+IntegrateFlittz:false			// see <a href="#integrateflittz">details</a>
+SettingsKey:null				// see <a href="#settingskey">details</a>
+Silentmode:false				// see <a href="#silentmode">details</a>
+SiteCode:"demo"				// see <a href="#sitecode">details</a>
+PublicEventHandlers: {onNotAuthorized: ƒ, onAuthorized: ƒ} //see <a href="#PublicEventHandlers">details</a>
+</code></pre>
+<h3 id="getversion">GetVersion()</h3>
+<p>This method returns version of a plugin</p>
+<pre><code>Connext.GetVersion()
+</code></pre>
+<p>The response structure:</p>
+<pre><code>“Version: 2.2”
+
+Type: STRING
+Can be null: YES
+</code></pre>
+<h3 id="getversioninfo">GetVersionInfo()</h3>
+<p>This method returns system version and build number of a plugin</p>
+<pre><code>Connext.GetVersionInfo()
+</code></pre>
+<p>The response structure:</p>
+<pre><code>“Version: 2.2, Build: V.2.2-20190228.2”
+
+Type: STRING
+Can be null: YES
+</code></pre>
+<h3 id="getabtestcookie">GetABTestCookie()</h3>
+<p>This method returns the content of a “ABTestCookie” cookie, that we can setup using SetABTestCookie()</p>
+<pre><code>Connext.GetABTestCookie()
+</code></pre>
+<p>The response structure:</p>
+<pre><code>“ABTestCookieContent”
+</code></pre>
+<h3 id="setabtestcookie">SetABTestCookie()</h3>
+<p>This method sets the content of “ABTestCookie”</p>
+<pre><code>Connext.SetABTestCookie(value)
+</code></pre>
+<p>The response structure:</p>
+<pre><code>“ABTestCookieContent”
+</code></pre>
+<p>Doesn’t have a response</p>
+<p>value: string – the content of cookie</p>
+<h3 id="getsessionlogsn">GetSessionLogs(n)</h3>
+<p>Function argument:  INT, not required – count of rows.</p>
+<p>This method returns plugin’s logs.  If argument is null – method returns all logs. The first row in response is metadata of user.</p>
+<pre><code>	`Connext.Logger.GetSessionLogs(1)`
+</code></pre>
+<p>The response structure:</p>
+<pre><code>[&quot;USER META:{&quot;deviceType&quot;:&quot;Desktop&quot;,&quot;OS&quot;:&quot;windows&quot;,&quot;…6546020525649cb926d68a333&quot;,&quot;currentMeterLevel&quot;:2}&quot;, &quot;12:4:33.166 || ConneXt &gt;&gt;&gt;&gt; DEBUG &lt;&lt;&lt;&lt;&lt; AppInsight…ooting-in-fairhill-20170914.html&quot;,&quot;attr&quot;:&quot;set1&quot;}]&quot;]
+
+Type: ARRAY
+Can be null: YES
+</code></pre>
+<h3 id="starttracing">StartTracing()</h3>
+<p>This method starts writing logs in console.</p>
+<pre><code>Connext.Logger.StartTracing()
+</code></pre>
+<p>Doesn’t have a response</p>
+<h3 id="stoptracing">StopTracing()</h3>
+<p>This method stops writing logs in console.</p>
+<pre><code>Connext.Logger.StopTracing()
+</code></pre>
+<p>Doesn’t have a response</p>
+<h3 id="clearuser">ClearUser()</h3>
+<p>This method clears data about current user in local storage and cookies.</p>
+<pre><code>Connext.Storage.ClearUser()
+</code></pre>
+<p>Doesn’t have a response</p>
+<h3 id="getactualzipcodes">GetActualZipCodes()</h3>
+<p>Method returns array of  zip codes. For the logged out users this is a zip code calculated by IP. For the logged in users this is a code from the account services.</p>
+<pre><code>Connext.Storage.GetActualZipCodes()
+</code></pre>
+<p>The response structure:</p>
+<pre><code>[&quot;00000&quot;]
+Type: ARRAY
+Can be null: YES
+</code></pre>
+<h3 id="getuserzipcodes">GetUserZipCodes ()</h3>
+<p>Method returns array of  zip codes (one for each subscription). Returns NULL for logged out users and for users without subscriptions.</p>
+<pre><code>Connext.Storage.GetUserZipCodes()
+</code></pre>
+<p>The response structure:</p>
+<pre><code>[&quot;00000&quot;]
+Type: ARRAY
+Can be null: YES
+</code></pre>
+<h3 id="getarticlesleft">GetArticlesLeft()</h3>
+<p>Method returns a number of articles before the paywall.</p>
+<pre><code>Connext.Storage.GetArticlesLeft()
+</code></pre>
+<p>The response structure:</p>
+<pre><code>1 / “unlimited”
+Type: INT/STRING
+Can be null: YES
+Note: This object can be number or string
+</code></pre>
+<h3 id="getcampaigndata">GetCampaignData()</h3>
+<p>This method returns campaign object.</p>
+<pre><code>Connext.Storage.GetCampaignData()
+</code></pre>
+<p>The <a href="#campaign">Response structure</a></p>
+<pre><code>Type: OBJECT
+Can be null: YES
+</code></pre>
+<p>GetConfigCode()</p>
+<p>This method returns the code of a currently used configuration</p>
+<pre><code>Connext.Storage.GetConfigCode()
+</code></pre>
+<p>The response structure:</p>
+<pre><code>&quot;CONFIGCODE&quot;
+Type: STRING
+Can be null: NO
+</code></pre>
+<h3 id="getconnextpaywallcookie">GetConnextPaywallCookie()</h3>
+<p>This method returns ‘true’ if the paywall was displayed at least once.</p>
+<pre><code>Connext.Storage.GetConnextPaywallCookie()
+</code></pre>
+<p>The response structure:</p>
+<pre><code>&quot;true&quot;
+Type: STRING
+Can be null: YES
+</code></pre>
+<h3 id="getcurrentdynamicmeterviewcount">GetCurrentDynamicMeterViewCount()</h3>
+<p>This method returns count of viewed articles in current meter level.</p>
+<pre><code>Connext.Storage.GetCurrentDynamicMeterViewCount()
+</code></pre>
+<p>The response structure:</p>
+<pre><code>2
+Type: INT
+Can be null: YES
+</code></pre>
+<h3 id="getcurrentconversationviewcount">GetCurrentConversationViewCount()</h3>
+<p>This method returns count of viewed articles in current conversation.</p>
+<pre><code>Connext.Storage.GetCurrentConversationViewCount()
+</code></pre>
+<p>The response structure:</p>
+<pre><code>2
+Type: INT
+Can be null: YES
+</code></pre>
+<h3 id="getcurrentconversation">GetCurrentConversation()</h3>
+<p>This method returns an object of a currently used conversation.</p>
+<p>Connext.Storage.GetCurrentConversation()</p>
+<p>The <a href="#conversation">Response structure</a></p>
+<pre><code>Type: OBJECT
+Can be null: YES
+</code></pre>
+<h3 id="getcurrentconversations">GetCurrentConversations()</h3>
+<p>This method returns current conversations for each meter level.</p>
+<pre><code>Connext.Storage.GetCurrentConversations()
+</code></pre>
+<p>The Response structure:</p>
+<pre><code>
+Free: <a href="#conversation">ConversationObject,</a>
+Metered: <a href="#conversation">ConversationObject,</a>
+Premium: <a href="#conversation">ConversationObject,</a>
+
+
+Type: OBJECT
+Can be null: YES
+</code></pre>
+<p>NOTE: Each of these objects (free, metered and premium) can be null.</p>
+<h3 id="getcurrentmeterlevel">GetCurrentMeterLevel()</h3>
+<p>This method returns current meter level id.</p>
+<pre><code>Connext.Storage.GetCurrentMeterLevel()
+</code></pre>
+<p>The Response structure</p>
+<pre><code>1  
+Type: INT
+Can be null: YES
+</code></pre>
+<p>NOTE: 1 – free, 2 – metered, 3 – premium</p>
+<h3 id="getlastpublishdate">GetLastPublishDate()</h3>
+<p>This method returns a date of the latest publish.</p>
+<pre><code>Connext.Storage.GetLastPublishDate()
+</code></pre>
+<p>Response structure</p>
+<pre><code>Mon Jun 10 2019 12:41:05 GMT+0300 (Moscow Standard Time)
+Type: Date
+Can be null: NO
+</code></pre>
+<h3 id="getlocalconfiguration">GetLocalConfiguration()</h3>
+<p>This method returns a configuration object from the local storage.</p>
+<pre><code>Connext.Storage.GetLocalConfiguration()
+</code></pre>
+<p>The <a href="#configuration">Response structure</a></p>
+<pre><code>Type: OBJECT
+Can be null: NO
+</code></pre>
+<h3 id="getregistrationtype">GetRegistrationType()</h3>
+<p>This method returns an id of a current registration type</p>
+<pre><code>Connext.Storage.GetRegistrationType()
+</code></pre>
+<p>The Response structure</p>
+<pre><code>2
+Type: INT
+Can be null: YES
+</code></pre>
+<h3 id="getsitecode">GetSiteCode()</h3>
+<p>This method returns a code of the site.</p>
+<pre><code>Connext.Storage.GetSiteCode()
+</code></pre>
+<p>The Response structure</p>
+<pre><code>‘DEMO’
+Type: STRING
+Can be null: NO
+</code></pre>
+<h3 id="getuserdata">GetUserData()</h3>
+<p>This method returns data about a user from the account services.</p>
+<pre><code>Connext.Storage.GetUserData()
+</code></pre>
+<p>The <a href="#userdata">Response structure</a></p>
+<pre><code>Type: OBJECT
+Can be null: YES
+</code></pre>
+<h3 id="getuserprofile">GetUserProfile()</h3>
+<p>This method returns data about a user from the authentication system.</p>
+<pre><code>Connext.Storage.GetUserProfile()
+</code></pre>
+<p>The <a href="#userprofile">Response structure</a></p>
+<pre><code>Type: OBJECT
+Can be null: YES
+</code></pre>
+<h3 id="getuserstate">GetUserState()</h3>
+<p>This method returns current user status from the authentication system.</p>
+<pre><code>Connext.Storage.GetUserState()
+</code></pre>
+<p>The Response structure:</p>
+<pre><code>&quot;Logged In&quot;
+Type: STRING
+Can be null: NO
+</code></pre>
+<h3 id="getviewedarticles">GetViewedArticles()</h3>
+<p>This method returns array of hashes of URLs of articles, which was already viewed in current conversation</p>
+<pre><code>Connext.Storage.GetViewedArticles()
+</code></pre>
+<p>The Response structure:</p>
+<pre><code>[&quot;b211dcf06ce5a51aa047cce7981463ad&quot;, &quot;f193c330e88cd4236705856a36d5d293&quot;, &quot;dbd569feee6cdde00f04cfbc76cf6da5&quot;]
+Type: ARRAY
+Can be null: YES
+</code></pre>
+<h3 id="userstates">USER_STATES</h3>
+<p>This object contains all available types of state of user. It can be used for custom auth system.</p>
+<pre><code>Connext.USER_STATES
+</code></pre>
+<p>The object structure:</p>
+<pre><code>{
+LoggedIn:&quot;Logged In&quot;
+NoActiveSubscription:&quot;No Active Subscription&quot;
+NotLoggedIn:&quot;Logged Out&quot;
+Subscribed:&quot;Subscribed&quot;
+SubscribedNotEntitled:&quot;Subscribed Not Entitled&quot;
+}
+Type: Object
+Can be null: NO
+</code></pre>
+<p></p>
+<h1 id="events">Events</h1>
+<h3 id="how-to-use">How to use</h3>
+<p>All event listeners in Connext are defined as callback functions in Init method. Every event returns an event argument with the event specific data.<br>
+To subscribe to event using callbacks the specific code should be under appropriate callback function.</p>
+<p>See example</p>
+<pre class="hljs"><code><div>
+	<span class="hljs-keyword">var</span> mg2Connext = Connext.init({
+		<span class="hljs-attr">siteCode</span>: <span class="hljs-string">'XX'</span>,
+		<span class="hljs-attr">configCode</span>: <span class="hljs-string">'CFG1'</span>,
+		<span class="hljs-attr">publicEventHandlers</span>: {
+			<span class="hljs-attr">onActionShown</span>: <span class="hljs-function"><span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>)</span>{
+				<span class="hljs-keyword">var</span> nativeEventDetails = e; <span class="hljs-comment">// data of native JS event</span>
+				<span class="hljs-keyword">var</span> customDetails = e.detail;  <span class="hljs-comment">// custom data of event </span>
+				<span class="hljs-comment">// listener’s code goes here</span>
+			},
+			<span class="hljs-attr">AnyEventName</span>: <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">e</span>) </span>{
+				<span class="hljs-comment">// listener’s code goes here</span>
+			},
+		},
+	});
+
+</div></code></pre>
+<p>Connext fires events through HTML document object. A consumer can choose any option to listen Connext events, what is more preferable. To subscribe to the event using document object a specific code should be under appropriate document.addEventListener () function. See the example:</p>
+<pre class="hljs"><code><div>
+	<span class="hljs-built_in">document</span>.addEventListener(<span class="hljs-string">"Connext_event_name"</span>,<span class="hljs-function"><span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>)</span>{ 
+		<span class="hljs-keyword">var</span> nativeEventDetails = e; <span class="hljs-comment">// data of native JS event</span>
+		<span class="hljs-keyword">var</span> customDetails = e.detail;  <span class="hljs-comment">// custom data of event </span>
+		<span class="hljs-comment">// listener’s code goes here</span>
+	})
+
+</div></code></pre>
+<blockquote>
+<p>Each callback function of the events gets event object with parameters:</p>
+</blockquote>
+<pre class="hljs"><code><div>{
+    <span class="hljs-attr">Aui</span>: string <span class="hljs-comment">//Anonymous User Id</span>
+    AuthSystem: AUTHSYSTEM, <span class="hljs-comment">//mg2, auth0, janrain, custom</span>
+    AuthProfile: AuthProfileModel
+    MG2AccountData: details,
+    <span class="hljs-attr">CampaignId</span>: number,
+    <span class="hljs-attr">CampaignName</span>: string,
+    <span class="hljs-attr">Config</span>: ConfigModel,
+    <span class="hljs-attr">Conversation</span>: ConversationModel,
+    <span class="hljs-attr">EventData</span>: determinate <span class="hljs-keyword">for</span> each event type,
+    <span class="hljs-attr">MeterLevelId</span>: number,
+    <span class="hljs-attr">MeterLevel</span>: string,  <span class="hljs-comment">//"Metered | Free | Premuim"</span>
+    MeterLevelMethod: string , <span class="hljs-comment">//Default or Dynamic   </span>
+}
+</div></code></pre>
+<p></code></pre></p>
+<h3 id="list-of-simple-events">List of simple events</h3>
+<p>A full list of events fired by Connext is below:</p>
+<h4 id="oninit">onInit</h4>
+<p><em>version added: 1.0</em></p>
+<p><strong>EventGroup:</strong> onAnyLoadEvent,</p>
+<p>Fired after Plugin was initialized successfully</p>
+<p>@ EventData</p>
+<ul>
+<li>Null - No event arguments</li>
+</ul>
+<p>You can either listen to this event or add some custom code to the event call back on Init function</p>
+<h4 id="onmeterlevelset">onMeterLevelSet</h4>
+<p><em>version added: 1.0</em></p>
+<p><strong>EventGroup:</strong> onAnyLoadEvent,</p>
+<p>This event fires in case of success or fail of the Dynamic Meter Level determination</p>
+<p>@ EventData</p>
+<ul>
+<li>Method: a unique identifier for an action</li>
+<li>Level: type of action shown</li>
+<li>Rule: (optional) passed rule</li>
+</ul>
+<p>@ EventData example:</p>
+<pre><code>
+{
+"Method": "Dynamic", // Values: Default | Dynamic
+"Level": 2      	// Values: 1 | 2 | 3; (1 - free, 2 - metered, 3 - premium),
+"Rule": <a href="#rule">object</a>,   // value defined only for ‘Dynamic’  method
+}
+</code></pre>
+<h4 id="ondynamicmeterfound">onDynamicMeterFound</h4>
+<p><em>version added: 1.0</em></p>
+<p><strong>EventGroup:</strong> onAnyLoadEvent,</p>
+<p>Fired after the Dynamic meter was found locally or received from the server</p>
+<p>@ EventData</p>
+<ul>
+<li>Current dynamic meter name</li>
+</ul>
+<p>@ EventData example</p>
+<pre><code>EventData: “QA_DynamicMeter”   	// dynamic meter name  
+</code></pre>
+<h4 id="oncampaignfound">onCampaignFound</h4>
+<p><em>version added: 1.0</em></p>
+<p><strong>EventGroup:</strong> onAnyLoadEvent,</p>
+<p>Fired after the Campaign configuration is found locally or received from the server</p>
+<p>@ EventData</p>
+<ul>
+<li>Current Campaign object</li>
+</ul>
+<p>@ EventData <a href="#campaign">example</a></p>
+<h4 id="onconversationdetermined">onConversationDetermined</h4>
+<p><em>version added: 1.0</em></p>
+<p><strong>EventGroup:</strong> onAnyLoadEvent,</p>
+<p>Fired when conversation is found</p>
+<p>@ EventData</p>
+<ul>
+<li>Current Conversation data object</li>
+</ul>
+<p>@ EventData <a href="#conversation">example</a></p>
+<h4 id="onconversationexpired">onConversationExpired ---</h4>
+<p><em>version added: 1.17</em></p>
+<p><strong>EventGroup:</strong> onAnyLoadEvent,</p>
+<p>Fired when conversation is found</p>
+<p>@ EventData</p>
+<ul>
+<li>Reason – string – reason of expiration,</li>
+<li>Conversation – <a href="#conversation">object</a> -  expired conversation data object</li>
+<li>NextConversation – <a href="#conversation">object</a> -  expired conversation data object</li>
+</ul>
+<h4 id="onconversationnotfound">onConversationNotFound ---</h4>
+<p><em>version added: 2.2</em></p>
+<p><strong>EventGroup:</strong> onAnyLoadEvent,</p>
+<p>Fired when conversation was not found<br>
+@ EventData</p>
+<ul>
+<li>Current dynamic meter name</li>
+<li>EventData example</li>
+</ul>
+<pre>“Metered”   // current dynamic meter name  </pre>
+<h4 id="onloaderror">onLoadError</h4>
+<p><em>version added: 2.2</em></p>
+<p><strong>EventGroup</strong>: onAnyLoadEvent</p>
+<p>Fired when any loading error occured</p>
+<p>@ EventData</p>
+<ul>
+<li>ErrorMessage: “Error message text …”</li>
+</ul>
+<p>@ EventData example</p>
+<pre>{ ErrorMessage: “Error message” } </pre>
+<h4 id="onactionnotfound">onActionNotFound --</h4>
+<p><em>version added: 2.2</em></p>
+<p><strong>EventGroup</strong>: onAnyLoadEvent</p>
+<p>Fired when not one action does not satisfy the conditions</p>
+<p>@ EventData</p>
+<ul>
+<li>Current conversation Id</li>
+</ul>
+<p>EventData example</p>
+<pre>10043</pre>
+<h4 id="onviewsautoreset">onViewsAutoReset --</h4>
+<p><em>version added: 2.2</em></p>
+<p><strong>EventGroup</strong>: onAnyLoadEvent</p>
+<p>Fired when views reset using ResetOnDay and ResetFrequency options</p>
+<p>@ EventData</p>
+<ul>
+<li>ResetOnDay – day of month</li>
+<li>ResetFrequency – month that can be devided by 12 (1, 2, 3, 4, 6, 12)</li>
+</ul>
+<p>@ EventData example</p>
+<pre>
+{
+	ResetOnDay: 5
+	ResetFrequency: 2
+}  </pre>
+<h4 id="onactionshown">onActionShown</h4>
+<p><em>version added: 1.0</em></p>
+<p><strong>EventGroup:</strong> onAnyActionEvent,</p>
+<p>Fired every time the modal/banner/inline/paywall appears on the screen</p>
+<p>@ EventData</p>
+<ul>
+<li>Current Action data object</li>
+</ul>
+<pre class="hljs"><code><div>{
+	<span class="hljs-attr">ActionType</span>: <span class="hljs-string">"Newsletter"</span>,
+	<span class="hljs-attr">ActionTypeId</span>: <span class="hljs-number">11</span>,
+	<span class="hljs-attr">ArticleLeft</span>: <span class="hljs-string">"unlimited"</span>,
+	<span class="hljs-attr">Date</span>: {
+		<span class="hljs-attr">Ended</span>: <span class="hljs-literal">undefined</span>,
+		<span class="hljs-attr">Expiration</span>: <span class="hljs-literal">undefined</span>,
+		<span class="hljs-attr">Started</span>: <span class="hljs-string">"2019-08-12T16:08:57.370Z"</span>
+	}
+	Description: <span class="hljs-string">""</span>,
+	<span class="hljs-attr">Name</span>: <span class="hljs-string">"dw"</span>,
+	<span class="hljs-attr">Order</span>: <span class="hljs-number">1</span>,
+	<span class="hljs-attr">PaywallInfo</span>:{
+		<span class="hljs-attr">ArticleLeft</span>:{
+		<span class="hljs-attr">Conversation</span>: <span class="hljs-string">"unlimited"</span>,
+		<span class="hljs-attr">Meter</span>: <span class="hljs-string">"unlimited"</span>
+		},
+		<span class="hljs-attr">Limit</span>:{
+		<span class="hljs-attr">Conversation</span>: <span class="hljs-string">"unlimited"</span>
+		Meter: <span class="hljs-string">"unlimited"</span>
+		}
+	}
+	MinView: <span class="hljs-string">"Meter"</span>
+	PaywallLimit: <span class="hljs-string">"unlimited"</span>
+	UserDefinedData: <span class="hljs-string">"default"</span>
+	ViewType: <span class="hljs-string">"Meter"</span>
+	Views: <span class="hljs-number">5</span>
+}
+</div></code></pre>
+<p>@ EventData <a href="#action">example</a></p>
+<p>Note: this <a href="#action">object</a> has additional fields:</p>
+<p>???? ArticlesLeft (INT, NULLABLE), ArticlesViewed (INT, NULLABLE), ZipCodes (ARRAY, NULLABLE)</p>
+<h4 id="onpaywallshown">onPaywallShown --</h4>
+<p><em>version added: 1.17</em></p>
+<p><strong>EventGroup:</strong> onAnyActionEvent,</p>
+<p>Fired every paywall appears on the screen</p>
+<p>@ EventData</p>
+<ul>
+<li>Current Action data object</li>
+</ul>
+<p>@ EventData <a href="#action">example</a></p>
+<p>Note: this <a href="#action">object</a> has additional fields:</p>
+<p>ArticlesLeft (INT, NULLABLE), ArticlesViewed (INT, NULLABLE), ZipCodes (ARRAY, NULLABLE)</p>
+<h4 id="onactionclosed">onActionClosed</h4>
+<p><em>version added: 1.0</em></p>
+<p><strong>EventGroup:</strong> onAnyActionEvent,</p>
+<p>Fired every time user closes modal/banner/infobox by clicking Close button (x)<br>
+or dark overlay zone for modals or using esc button</p>
+<p>@ EventData</p>
+<ul>
+<li>Current Action data object</li>
+</ul>
+<p>@ EventData <a href="#action">example</a></p>
+<p>Note: this <a href="#action">object</a> has additional fields:</p>
+<p>ArticlesLeft (INT, NULLABLE), ArticlesViewed (INT, NULLABLE), ZipCodes (ARRAY, NULLABLE), CloseEvent (STRING, NULLABLE, possible values: closeButton, escButton, clickOutside, closeSpan)</p>
+<h4 id="onbuttonclick">onButtonClick</h4>
+<p><em>version added: 1.1</em></p>
+<p><strong>EventGroup:</strong> onAnyActionEvent,</p>
+<p>Fired every time user clicks on any element that has 'data-mg2-action=click' attribute. By default all buttons and links of ConneXt's templates have this attribute.</p>
+<p>To track these events we can add data-connext-userdefined attribute to elements in action settings, and then check property UserDefinedDataAttr in event object.</p>
+<p>@ EventData</p>
+<ul>
+<li><s>ArticlesLeft</s> – articles left to the paywall. Can be number or “unlimited”</li>
+<li><s>ArticlesViewed</s> – articles viewed in the conversation. Number.</li>
+<li>ButtonHTML – HTML of clicked element. String</li>
+<li>ZipCodes – Array of zip codes. Array.</li>
+<li>UserDefinedDataAttr – custom data defined in UserDefinedDataAttr attribute. String.</li>
+<li><code>PaywallInfo</code>- object</li>
+</ul>
+<p>@ EventData example</p>
+<pre class="hljs"><code><div>	{
+		<span class="hljs-attr">PaywallInfo</span>: {
+			<span class="hljs-attr">ArticleLeft</span>: {
+				<span class="hljs-attr">Conversation</span>: number | <span class="hljs-string">'unlimited'</span>; - articles viewed <span class="hljs-keyword">in</span> the conversation.
+   				Meter: number |  <span class="hljs-string">'unlimited'</span>; - articles viewed on the meter.
+			};
+			Limit: {
+				<span class="hljs-attr">Conversation</span>: number;
+   				Meter: number;
+			};
+			MinView: string;
+		},
+		<span class="hljs-attr">ButtonHTML</span>: <span class="hljs-string">''</span>,  <span class="hljs-comment">//button HTML</span>
+		ZipCodes: [<span class="hljs-string">"00000"</span>], <span class="hljs-comment">//array of zip codes</span>
+		UserDefinedDataAttr: <span class="hljs-string">'Attr data'</span> <span class="hljs-comment">// data from userdefined-data attribute</span>
+	}
+	<span class="hljs-string">``</span><span class="hljs-string">``</span>
+
+#### onNotAuthorized | onAuthorized | onHasAccess 
+
+*version added: <span class="hljs-number">1.0</span>*
+
+**EventGroup:** onAnyAccountStatusEvent,
+
+Fired every time when access is checked 
+
+@ EventData
+
+*	AuthSystem	 <span class="hljs-keyword">with</span> information about currently used Authentication system
+*	MG2AccountData	<span class="hljs-keyword">with</span> mg2 user account information
+*	AuthProfile 	<span class="hljs-keyword">with</span> <span class="hljs-number">3</span>rd party account service user profile data (<span class="hljs-keyword">for</span> different <span class="hljs-number">3</span>rd party account services different objects will <span class="hljs-keyword">return</span>)
+
+@ EventData example
+&lt;pre&gt;<span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">code</span>&gt;</span>
+{
+AuthSystem: 'Auth0',
+MG2AccountData: <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#userdata"</span>&gt;</span>object<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>,
+AuthProfile: <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#userprofile"</span>&gt;</span>object<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+}
+<span class="hljs-tag">&lt;/<span class="hljs-name">code</span>&gt;</span></span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span></span>
+#### onHasAccessNotEntitled | onHasNoActiveSubscription -
+
+*version added: <span class="hljs-number">1.8</span>*
+
+**EventGroup:** onAnyAccountStatusEvent,
+
+Fired every time when access is being checked 
+
+@ EventData
+
+*	AuthSystem <span class="hljs-keyword">with</span> information about currently used Authentication system
+*	MG2AccountData <span class="hljs-keyword">with</span> mg2 user account information
+*	AuthProfile <span class="hljs-keyword">with</span> <span class="hljs-number">3</span>rd party account service user profile data (<span class="hljs-keyword">for</span> different <span class="hljs-number">3</span>rd party account services different objects will <span class="hljs-keyword">return</span>)
+
+@ EventData example
+
+&lt;pre&gt;<span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">code</span>&gt;</span>
+{
+AuthSystem: 'Auth0',
+MG2AccountData: <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#userdata"</span>&gt;</span>object<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>,
+AuthProfile: <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#userprofile"</span>&gt;</span>object<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+}
+<span class="hljs-tag">&lt;/<span class="hljs-name">code</span>&gt;</span></span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span></span>
+
+#### onLoggedIn 
+
+*version added: <span class="hljs-number">1.7</span>*
+
+**EventGroup:** onAnyAccountStatusEvent,
+
+Fired every time when access is checked and t user is logged <span class="hljs-keyword">in</span> (no matter whether he has access or not)
+
+@ EventData
+
+*	AuthSystem <span class="hljs-keyword">with</span> information about currently used Authentication system
+*	MG2AccountData <span class="hljs-keyword">with</span> mg2 user account information
+*	AuthProfile <span class="hljs-keyword">with</span> <span class="hljs-number">3</span>rd party account service user profile data (<span class="hljs-keyword">for</span> different <span class="hljs-number">3</span>rd party account services different objects will <span class="hljs-keyword">return</span>)
+
+@ EventData example
+
+&lt;pre&gt;<span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">code</span>&gt;</span>
+{
+AuthSystem: 'Auth0',
+MG2AccountData: <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#userdata"</span>&gt;</span>object<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>,
+AuthProfile: <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#userprofile"</span>&gt;</span>object<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+}
+<span class="hljs-tag">&lt;/<span class="hljs-name">code</span>&gt;</span></span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span></span>
+
+#### onAccessTemplateShown 
+
+*version added: <span class="hljs-number">1.9</span>*
+
+**EventGroup:** onAnyIPAccessEvent,
+
+This event fires every time when access template is displayed.
+
+@ EventData
+
+*	Null - No event <span class="hljs-built_in">arguments</span>
+
+#### onAccessTemplateClosed 
+
+*version added: <span class="hljs-number">1.9</span>*
+
+**EventGroup:** onAnyIPAccessEvent,
+
+This event fires every time when user closes an access template.
+
+@ EventData
+
+*	CloseEvent 
+
+@ EventData example
+
+	{
+		<span class="hljs-attr">CloseEvent</span>: <span class="hljs-string">'closeButton'</span>,
+	}
+
+#### onAccessGranted 
+
+*version added: <span class="hljs-number">1.9</span>*
+
+**EventGroup:** onAnyIPAccessEvent,
+
+This event fires every time when user gets access <span class="hljs-keyword">in</span> Allowed ip list <span class="hljs-keyword">set</span>.
+
+@ EventData
+
+*	Null - No event arguments
+
+#### onAccessDenied 
+
+*version added: 1.9*
+
+**EventGroup:** onAnyIPAccessEvent,
+
+This event fires every time user has access denied by an Allowed Ip list <span class="hljs-keyword">set</span> modal.
+
+@ EventData
+
+*	Null - No event arguments
+
+#### onActivationFormShown 
+
+*version added: 1.11*
+
+**EventGroup:** onAnyActivationEvent,
+
+Fired when an  activation form is displayed. 
+
+@ EventData
+
+*	Null - No event arguments
+
+#### onActivationLoginStepShown 
+
+*version added: 1.11*
+
+**EventGroup:** onAnyActivationEvent,
+
+Fired when user sees a Login step on the Activation modal 
+
+@ EventData
+
+*	Null - No event arguments       
+
+#### onActivationLoginStepClosed 
+
+*version added: 1.11*
+
+**EventGroup:** onAnyActivationEvent,
+
+This event fires every time when user closes an activation login step.
+
+@EventData
+
+*	ActivateStatus 
+*	CloseEvent
+
+@EventData example
+
+	{
+		ActivateStatus: <span class="hljs-string">'success'</span>,   <span class="hljs-comment">//status of activation flow:  success | error | null</span>
+		CloseEvent: <span class="hljs-string">'closeButton'</span>,	<span class="hljs-comment">// Values: closeButton | clickOutside | escButton. </span>
+	}                
+
+#### onActivationLinkStepShown 
+
+*version added: <span class="hljs-number">1.11</span>*
+
+**EventGroup:** onAnyActivationEvent,
+
+Fired when user sees Activation step. 
+
+@ EventData
+
+*	Null - No event <span class="hljs-built_in">arguments</span>       
+
+#### onActivationLinkStepClosed 
+
+*version added: <span class="hljs-number">1.11</span>*
+
+**EventGroup:** onAnyActivationEvent,
+
+This event fires every time when user closes an activation template on the ‘Activate’ step.
+
+@EventData
+
+*	ActivateStatus 
+*	CloseEvent
+
+@EventData example
+
+	{
+		<span class="hljs-attr">ActivateStatus</span>: <span class="hljs-string">'success'</span>,   <span class="hljs-comment">//status of activation flow:  success | error | null</span>
+		CloseEvent: <span class="hljs-string">'closeButton'</span>,	<span class="hljs-comment">// Values: closeButton | clickOutside | escButton. </span>
+	}                
+
+#### onActivationLinkStepSubmitted 
+
+*version added: <span class="hljs-number">1.11</span>*
+
+**EventGroup:** onAnyActivationEvent,
+
+Fired when Activation step was submitted
+
+@EventData
+
+*	ActivateBy,
+
+@EventData example
+
+	{
+		<span class="hljs-attr">ActivateBy</span>: “ActivateByAccountNumber” 
+	}                
+
+#### onActivationLinkSuccessStepShown 
+
+*version added: <span class="hljs-number">1.11</span>*
+
+**EventGroup:** onAnyActivationEvent,
+
+Fired when verification <span class="hljs-keyword">of</span> an account was completed successfully.
+
+@EventData
+
+*	ActivateBy,
+
+@EventData example
+
+	{
+		<span class="hljs-attr">ActivateBy</span>: “ActivateByAccountNumber” 
+	}                
+
+#### onActivationLinkSuccessStepClosed 
+
+*version added: <span class="hljs-number">1.11</span>*
+
+**EventGroup:** onAnyActivationEvent,
+
+This event fires every time when user closes an activation template on the ‘Success’ step.
+
+@EventData
+
+*	ActivateStatus 
+*	CloseEvent
+
+@EventData example
+
+	{
+		<span class="hljs-attr">ActivateStatus</span>: <span class="hljs-string">'success'</span>,   <span class="hljs-comment">//status of activation flow:  success | error | null</span>
+		CloseEvent: <span class="hljs-string">'closeButton'</span>,	<span class="hljs-comment">// Values: closeButton | clickOutside | escButton. </span>
+	}                         
+
+#### onActivationLinkErrorStepShown 
+
+*version added: <span class="hljs-number">1.11</span>*
+
+**EventGroup:** onAnyActivationEvent,
+
+Fired when verification <span class="hljs-keyword">of</span> an account was not completed due to the errors.
+
+@EventData
+
+*	ActivateBy,
+
+@EventData example
+
+	{
+		<span class="hljs-attr">ActivateBy</span>: “ActivateByAccountNumber” 
+	}                
+
+#### onActivationLinkErrorStepClosed 
+
+*version added: <span class="hljs-number">1.11</span>*
+
+**EventGroup:** onAnyActivationEvent,
+
+This event fires every time when user closes an activation template on the ‘<span class="hljs-built_in">Error</span>’ step.
+
+@EventData
+
+*	ActivateStatus 
+*	CloseEvent
+
+@EventData example
+
+	{
+		<span class="hljs-attr">ActivateStatus</span>: <span class="hljs-string">'success'</span>,   <span class="hljs-comment">//status of activation flow:  success | error | null</span>
+		CloseEvent: <span class="hljs-string">'closeButton'</span>,	<span class="hljs-comment">// Values: closeButton | clickOutside | escButton. </span>
+	}                         
+
+#### onActivationFormClosed 
+
+*version added: <span class="hljs-number">1.11</span>*
+
+**EventGroup:** onAnyActivationEvent,
+
+This event fires every time when user closes an activation template on any step.
+
+@EventData
+
+*	ActivateStatus 
+*	CloseEvent
+
+@EventData example
+
+	{
+		<span class="hljs-attr">ActivateStatus</span>: <span class="hljs-string">'success'</span>,   <span class="hljs-comment">//status of activation flow:  success | error | null</span>
+		CloseEvent: <span class="hljs-string">'closeButton'</span>,	<span class="hljs-comment">// Values: closeButton | clickOutside | escButton. </span>
+	}                         
+
+#### onActivationAccountCreated 
+*version added: <span class="hljs-number">1.17</span><span class="hljs-number">.7</span>*
+**EventGroup**: onAnyActivationEvent
+
+This event fires every time when account was created.
+
+@EventData
+*	Email
+*	DisplayName
+
+@EventData example
+&lt;pre&gt;{
+    <span class="hljs-attr">Email</span>: ‘test@mail.ru’,   
+    <span class="hljs-attr">DisplayName</span>: <span class="hljs-string">'DisplayName'</span>, 
+}    &lt;<span class="hljs-regexp">/pre&gt;                      
+  
+
+#### onRun 
+
+*version added: 1.10*
+
+**EventGroup:** onAnyLoadEvent,
+
+This event fires every time when function Connext.Run() is called
+
+@ EventData 
+
+*	 Reason – string
+
+@EventData example
+
+	EventData: “User status has changed”
+
+
+#### onFinish 
+
+*version added: 1.10*
+
+**EventGroup:** onAnyLoadEvent,
+
+This event fires when Connext finished work 
+
+@ EventData – empty
+
+#### onNewsdayButtonClick 
+
+*version added: 1.12*
+
+Fired every time user clicks on any element that has an attribute `'data-mg2-action=”click-Newsday”'`.
+
+@ EventData – empty
+
+#### onLoginShown 
+
+*version added: 1.14*
+
+**EventGroup:** onAnyLoginTemplateEvent,
+
+Works only for MG2 authentication system. Fired every time user clicks on any element that has an attribute `'data-mg2-action=”login”` and login modal shows. 
+
+@ EventData 
+
+	{
+		LoginModalName: ‘login-modal-b’,  /</span><span class="hljs-regexp">/ name of login modal
+	}
+
+#### onLoginClosed 
+
+*version added: 1.14*
+
+**EventGroup:** onAnyLoginTemplateEvent,
+
+Works only for MG2 authentication system. Fired every time user closes login template. 
+
+@ EventData 
+
+	{
+		CloseEvent: ‘escButton’, /</span><span class="hljs-regexp">/ how it closed
+	}
+
+
+#### onLoginSuccess 
+
+*version added: 1.14*
+
+**EventGroup:** onAnyLoginTemplateEvent,
+
+Works only for MG2 authentication system. Fired every time user closes login template. 
+
+@ EventData 
+
+&lt;pre&gt;&lt;code&gt;
+{
+AuthSystem: 'Auth0',
+MG2AccountData: &lt;a href="#userdata"&gt;object&lt;/</span>a&gt;,
+<span class="hljs-attr">AuthProfile</span>: <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#userprofile"</span>&gt;</span>object<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></span>
+}
+&lt;<span class="hljs-regexp">/code&gt;&lt;/</span>pre&gt;
+
+#### onLoginError 
+
+*version added: <span class="hljs-number">1.14</span>*
+
+**EventGroup:** onAnyLoginTemplateEvent,
+
+Fired every time when login is fail. For all auth systems.
+
+@ EventData 
+
+	{
+		<span class="hljs-attr">ErrorMessage</span>: <span class="hljs-string">'message'</span>
+	}
+
+#### onAdblockFound 
+
+*version added: <span class="hljs-number">1.17</span>*
+
+**EventGroup:** onAnyLoadEvent,
+
+Fired every time when plugin find the ad block extension. 
+
+@ EventData:  <span class="hljs-literal">null</span>
+
+#### onNewsletterArrival 
+*version added: <span class="hljs-number">2.2</span>*
+
+**EventGroup**: onAnyNewsletterEvent
+
+Fired when user will be redirected to news site after clicking on a link <span class="hljs-keyword">from</span> email
+
+@ EventData
+*	Email
+*	EmailPreferences
+
+@ EventData example
+&lt;pre&gt;{
+	<span class="hljs-attr">Email</span>: “test@mailinator.com”
+	EmailPreferences: [{<span class="hljs-attr">Id</span>: “id”, <span class="hljs-attr">Name</span>: “Test”, Description}, …]
+}   &lt;<span class="hljs-regexp">/pre&gt;	  
+
+
+#### onNewsletterSignUp 
+
+*version added: 1.17.3*
+
+**EventGroup:** onAnyNewsletterEvent,
+
+Event is firing when users successfully signed up to newsletter via ConneXt newsletter action. 
+
+@ EventData 
+
+	{
+		Email: 'email',
+		EmailPreferenceId : “emailPreferenceId”
+	}
+
+#### onNewsletterSignUpFails 
+
+*version added: 1.17.3*
+
+**EventGroup:** onAnyNewsletterEvent,
+
+Event is firing when users get error during signing up to newsletter via ConneXt newsletter action. 
+
+@ EventData 
+
+	{
+		Email: 'email',
+		EmailPreferenceId : “emailPreferenceId”
+	}
+
+### List of event groups 
+
+The event group works the same as simple event, but it fires every time when any event of this group is triggered. The argument of a group event is similar to the argument of a simple event that triggers a group event. 
+
+#### onAnyLoadEvent 
+
+*version added: 1.17*
+	
+List of triggers:&lt;br&gt;
+onInit, onRun, onDynamicMeterFound, onMeterLevelSet, onCampaignFound, onConversationDetermined, onConversationExpired, onAdblockFound, onFinish, OnActionNotFound,
+OnConversationNotFound,
+OnLoadError,
+OnViewsAutoReset
+
+
+#### onAnyAccountStatusEvent 
+
+*version added: 1.17*
+	
+List of triggers:&lt;br&gt;
+onNotAuthorized, 
+onAuthorized, 
+onLoggedIn, 
+onHasAccess, 
+onHasAccessNotEntitled, 
+onHasNoActiveSubscription
+
+
+#### onAnyActionEvent 
+
+*version added: 1.17*
+	
+List of triggers:&lt;br&gt;
+onActionShown, 
+onActionClosed, 
+onButtonClick, 
+onNewsdayButtonClick, 
+onPaywallShown, 
+
+
+#### onAnyLoginTemplateEvent 
+
+*version added: 1.17*
+	
+List of triggers:&lt;br&gt;
+onLoginShown, onLoginClosed, onLoginSuccess, onLoginError
+
+#### onAnyActivationEvent 
+
+*version added: 1.17*
+	
+List of triggers:&lt;br&gt;
+onActivationFormShown, onActivationLoginStepShown, onActivationLoginStepClosed, onActivationLinkStepShown, onActivationLinkStepClosed, onActivationLinkStepSubmitted, onActivationLinkSuccessStepShown, onActivationLinkSuccessStepClosed, onActivationLinkErrorStepShown, onActivationLinkErrorStepClosed, onActivationFormClosed
+
+#### onAnyIPAccessEvent 
+
+*version added: 1.17*
+	
+List of triggers:&lt;br&gt;
+onAccessTemplateShown, onAccessTemplateClosed, onAccessGranted, onAccessDenied
+
+#### onAnyNewsletterEvent 
+
+*version added: 1.17.3*
+	
+List of triggers:&lt;br&gt;
+onNewsletterSignUp, 
+onNewsletterSignUpFails, 
+onNewsletterArival
+
+
+# Other requirements
+
+## HTML Templates Requirements
+
+In order to ensure consistency, you should follow some important requirements for your HTML/</span>CSS code.
+
+There are <span class="hljs-number">10</span> types <span class="hljs-keyword">of</span> templates available <span class="hljs-keyword">for</span> Connext:
+
+*	Activation
+*	Banner
+*	Inline
+*	Login
+*	Messaging
+*	Modal
+*	Newsletter
+*	Paywall
+*	Read More
+*	Small Info Box
+
+
+Every type has a unique behavior and generic html container.
+
+**For Modal use:**
+
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">data-display-type</span>=<span class="hljs-string">"modal"</span> <span class="hljs-attr">data-width</span>=<span class="hljs-string">"50"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"Mg2-connext x-editable-text modal fade in"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"modal-body"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"connext-actflow-cep-close-wrapper"</span>&gt;</span> <span class="hljs-comment">&lt;!-- for rounded clode button--&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"fa fa-times closebtn"</span> <span class="hljs-attr">data-dismiss</span>=<span class="hljs-string">"modal"</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">"Close"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"contener container-fluid"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">”custom-tmpl-wrapper”</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"row"</span> <span class="hljs-attr">data-nxt-template-step</span>=<span class="hljs-string">"StepName"</span> <span class="hljs-attr">data-step-display</span>=<span class="hljs-string">"block"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"col-md-12"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"row"</span> <span class="hljs-attr">data-nxt-template-substep</span>=<span class="hljs-string">"SubstepName"</span> <span class="hljs-attr">data-step-display</span>=<span class="hljs-string">"block"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"col-md-12"</span>&gt;</span>
+                    // your code here
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+    
+
+**For Inline use:**
+
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">data-display-type</span>=<span class="hljs-string">"inline"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"Mg2-connext paywall x-editable-text"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"inline-body"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"contener container-fluid"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">”custom-tmpl-wrapper”</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"fa fa-times closebtn"</span> <span class="hljs-attr">data-dismiss</span>=<span class="hljs-string">"modal"</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">"Close"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"row"</span> <span class="hljs-attr">data-nxt-template-step</span>=<span class="hljs-string">"StepName"</span> <span class="hljs-attr">data-step-display</span>=<span class="hljs-string">"block"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"col-md-12"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"row"</span> <span class="hljs-attr">data-nxt-template-substep</span>=<span class="hljs-string">"SubstepName"</span> <span class="hljs-attr">data-step-display</span>=<span class="hljs-string">"block"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"col-md-12"</span>&gt;</span>
+                    // your code here
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>    
+
+Inline templates can be appended to any html container, according to <span class="hljs-string">'Content Selector'</span> defined at Action setup section <span class="hljs-keyword">of</span> <span class="hljs-string">'Campaigns'</span> page. In order to make Inlines more flexible, use specific classes like <span class="hljs-string">'Mg2-inline-scale-400'</span> that represents parent container width is between <span class="hljs-number">400</span>px and <span class="hljs-number">500</span>px. Connext plugin adds these classes automatically during action execution, so <span class="hljs-keyword">if</span> you want inline template to look well at <span class="hljs-number">300</span>px, prepare appropriate styles <span class="hljs-keyword">for</span> CSS <span class="hljs-class"><span class="hljs-keyword">class</span> '<span class="hljs-title">Mg2</span>-<span class="hljs-title">inline</span>-<span class="hljs-title">scale</span>-300' <span class="hljs-title">and</span> <span class="hljs-title">so</span> <span class="hljs-title">on</span> <span class="hljs-title">for</span> <span class="hljs-title">any</span> <span class="hljs-title">other</span> <span class="hljs-title">container</span> <span class="hljs-title">width</span>. <span class="hljs-title">For</span> <span class="hljs-title">example</span>, <span class="hljs-title">if</span> <span class="hljs-title">parent</span> <span class="hljs-title">container</span> <span class="hljs-title">width</span> <span class="hljs-title">is</span> 480<span class="hljs-title">px</span>, <span class="hljs-title">the</span> '<span class="hljs-title">Mg2</span>-<span class="hljs-title">inline</span>-<span class="hljs-title">scale</span>-400' <span class="hljs-title">class</span> <span class="hljs-title">will</span> <span class="hljs-title">be</span> <span class="hljs-title">added</span> <span class="hljs-title">to</span> <span class="hljs-title">inline</span> <span class="hljs-title">template</span> <span class="hljs-title">container</span>, <span class="hljs-title">and</span> <span class="hljs-title">so</span> <span class="hljs-title">on</span>.
+<span class="hljs-title">There</span> <span class="hljs-title">are</span> 2 <span class="hljs-title">modifications</span> <span class="hljs-title">for</span> <span class="hljs-title">Paywall</span> – ‘<span class="hljs-title">Modal</span> <span class="hljs-title">Paywall</span>’ <span class="hljs-title">and</span> ‘<span class="hljs-title">Inline</span> <span class="hljs-title">Paywall</span>’. <span class="hljs-title">Just</span> <span class="hljs-title">use</span> <span class="hljs-title">the</span> <span class="hljs-title">same</span> <span class="hljs-title">templates</span> <span class="hljs-title">as</span> <span class="hljs-title">for</span> ‘<span class="hljs-title">Modal</span>’ <span class="hljs-title">or</span> ‘<span class="hljs-title">Inline</span>’ <span class="hljs-title">and</span> <span class="hljs-title">add</span> <span class="hljs-title">class</span> ‘.<span class="hljs-title">paywall</span>’.
+
+
+**<span class="hljs-title">For</span> <span class="hljs-title">Small</span> <span class="hljs-title">Info</span> <span class="hljs-title">Box</span> <span class="hljs-title">use</span>:**
+
+    &lt;<span class="hljs-title">div</span> <span class="hljs-title">data</span>-<span class="hljs-title">display</span>-<span class="hljs-title">type</span></span>=<span class="hljs-string">"info-box"</span> data-width=<span class="hljs-string">"20"</span> <span class="hljs-class"><span class="hljs-keyword">class</span></span>=<span class="hljs-string">"Mg2-connext info-box bottom hide"</span>&gt;
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"info-box-body x-editable-text"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"contener container-fluid"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">”custom-tmpl-wrapper”</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"fa fa-times closebtn"</span> <span class="hljs-attr">data-dismiss</span>=<span class="hljs-string">"modal"</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">"Close"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"row"</span> <span class="hljs-attr">data-nxt-template-step</span>=<span class="hljs-string">"StepName"</span> <span class="hljs-attr">data-step-display</span>=<span class="hljs-string">"block"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"col-md-12"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"row"</span> <span class="hljs-attr">data-nxt-template-substep</span>=<span class="hljs-string">"SubstepName"</span> <span class="hljs-attr">data-step-display</span>=<span class="hljs-string">"block"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"col-md-12"</span>&gt;</span>
+                    // your code here
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+    <span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+    
+
+**For Banner use:**
+
+	<span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">data-display-type</span>=<span class="hljs-string">"mg2bn"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"Mg2-connext mg2bn fullwidth bottom hide"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"mg2bn-body x-editable-text"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"contener container-fluid"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">”custom-tmpl-wrapper”</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"fa fa-times closebtn"</span> <span class="hljs-attr">data-dismiss</span>=<span class="hljs-string">"modal"</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">"Close"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"row"</span> <span class="hljs-attr">data-nxt-template-step</span>=<span class="hljs-string">"StepName"</span> <span class="hljs-attr">data-step-display</span>=<span class="hljs-string">"block"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"col-md-12"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"row"</span> <span class="hljs-attr">data-nxt-template-substep</span>=<span class="hljs-string">"SubstepName"</span> <span class="hljs-attr">data-step-display</span>=<span class="hljs-string">"block"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"col-md-12"</span>&gt;</span>
+                    // your code here
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+  
+
+To avoid CSS-conflicts all <span class="hljs-keyword">of</span> your CSS styles should be wrapped <span class="hljs-keyword">with</span> ‘body .Mg2-connext[data-display-type]’ prefix. For example, <span class="hljs-keyword">if</span> all links on the page have CSS style <span class="hljs-string">'a{color: green}'</span>, so without any isolation and overridden styles all links at Connext templates will also have green color. Main prefix <span class="hljs-class"><span class="hljs-keyword">class</span> '<span class="hljs-title">body</span> <span class="hljs-title">Mg2</span>-<span class="hljs-title">connext</span>[<span class="hljs-title">data</span>-<span class="hljs-title">display</span>-<span class="hljs-title">type</span>]' <span class="hljs-title">helps</span> <span class="hljs-title">to</span> <span class="hljs-title">prevent</span> <span class="hljs-title">it</span>. <span class="hljs-title">The</span> <span class="hljs-title">best</span> <span class="hljs-title">practice</span> <span class="hljs-title">is</span> <span class="hljs-title">to</span> <span class="hljs-title">use</span> <span class="hljs-title">any</span> <span class="hljs-title">preprocessor</span> <span class="hljs-title">to</span> <span class="hljs-title">wrap</span> <span class="hljs-title">all</span> <span class="hljs-title">the</span> <span class="hljs-title">styles</span> <span class="hljs-title">at</span> <span class="hljs-title">once</span>.
+<span class="hljs-title">To</span> <span class="hljs-title">avoid</span> <span class="hljs-title">CSS</span>-<span class="hljs-title">conflicts</span>, <span class="hljs-title">use</span> <span class="hljs-title">namespace</span> <span class="hljs-title">prefix</span> ‘<span class="hljs-title">Mg2</span>-‘ <span class="hljs-title">for</span> <span class="hljs-title">your</span> <span class="hljs-title">general</span> <span class="hljs-title">CSS</span>-<span class="hljs-title">classes</span> (<span class="hljs-title">e</span>.<span class="hljs-title">g</span> ‘.<span class="hljs-title">Mg2</span>-<span class="hljs-title">center</span>’ <span class="hljs-title">instead</span> <span class="hljs-title">of</span> ‘.<span class="hljs-title">center</span>’). 
+
+<span class="hljs-title">You</span> <span class="hljs-title">can</span> <span class="hljs-title">use</span> <span class="hljs-title">Bootstrap</span> <span class="hljs-title">grid</span> <span class="hljs-title">system</span> <span class="hljs-title">and</span> <span class="hljs-title">its</span> <span class="hljs-title">typography</span> – <span class="hljs-title">lite</span> <span class="hljs-title">custom</span> <span class="hljs-title">version</span> <span class="hljs-title">of</span> <span class="hljs-title">Bootstrap</span> <span class="hljs-title">is</span> <span class="hljs-title">included</span>.
+
+**<span class="hljs-title">For</span> <span class="hljs-title">Read</span> <span class="hljs-title">More</span> <span class="hljs-title">use</span>:**
+
+    &lt;<span class="hljs-title">div</span> <span class="hljs-title">data</span>-<span class="hljs-title">display</span>-<span class="hljs-title">type</span></span>=<span class="hljs-string">"inline"</span> data-width=<span class="hljs-string">"20"</span> <span class="hljs-class"><span class="hljs-keyword">class</span></span>=<span class="hljs-string">"Mg2-connext Mg2-read-more"</span>&gt;
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"inline-body x-editable-text"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"contener container-fluid"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">”custom-tmpl-wrapper”</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"row"</span> <span class="hljs-attr">data-nxt-template-step</span>=<span class="hljs-string">"StepName"</span> <span class="hljs-attr">data-step-display</span>=<span class="hljs-string">"block"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"col-md-12"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"row"</span> <span class="hljs-attr">data-nxt-template-substep</span>=<span class="hljs-string">"SubstepName"</span> <span class="hljs-attr">data-step-display</span>=<span class="hljs-string">"block"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"col-md-12"</span>&gt;</span>
+                    // your code here
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+    <span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+
+
+**For Messaging use:**
+
+    <span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">data-display-type</span>=<span class="hljs-string">"info-box"</span> <span class="hljs-attr">data-width</span>=<span class="hljs-string">"400"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"Mg2-connext info-box messaging bottom"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">data-tmpl-action-name</span>=<span class="hljs-string">"Location code"</span> <span class="hljs-attr">style</span>=<span class="hljs-string">"display: none;"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"info-box-body x-editable-text"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"contener container-fluid"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">”custom-tmpl-wrapper”</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"row"</span> <span class="hljs-attr">data-nxt-template-step</span>=<span class="hljs-string">"StepName"</span> <span class="hljs-attr">data-step-display</span>=<span class="hljs-string">"block"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"fa fa-times closebtn"</span> <span class="hljs-attr">data-dismiss</span>=<span class="hljs-string">"modal"</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">"Close"</span>"&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">h3</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"messaging-header"</span>&gt;</span>Your messages<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"user-messages-container"</span> <span class="hljs-attr">data-mg2-container</span>=<span class="hljs-string">"messages"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"user-message user-message_default"</span> <span class="hljs-attr">data-mg2-messaging</span>=<span class="hljs-string">"default"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"user-message__message-icon"</span> <span class="hljs-attr">aria-hidden</span>=<span class="hljs-string">"true"</span>&gt;</span>&amp;#9432;<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"user-message__message-text"</span>&gt;</span>Lorem ipsum dolor sit amet.<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+
+
+
+There are also some helpful classes you can use <span class="hljs-keyword">as</span> well:
+
+    .p<span class="hljs-number">-0</span> { <span class="hljs-attr">padding</span>: <span class="hljs-number">0</span>; }            <span class="hljs-comment">// Set zero paddings for the element</span>
+    .m<span class="hljs-number">-0</span> { <span class="hljs-attr">margin</span>:<span class="hljs-number">0</span>; }              <span class="hljs-comment">// Set zero margins for the element</span>
+    .p-b<span class="hljs-number">-2</span> { padding-bottom:<span class="hljs-number">20</span>px; } <span class="hljs-comment">// Set bottom padding to 20px for the element</span>
+    .m-b<span class="hljs-number">-1</span> { margin-bottom:<span class="hljs-number">10</span>px; }  <span class="hljs-comment">// Set bottom margin to 10px for the element</span>
+    .m-t<span class="hljs-number">-1</span> { margin-top:<span class="hljs-number">10</span>px; }     <span class="hljs-comment">// Set top margin to 10px for the element</span>
+    .m-r<span class="hljs-number">-1</span> { margin-right:<span class="hljs-number">10</span>px; }   <span class="hljs-comment">// Set right margin to 10px for the element</span>
+    .m-l<span class="hljs-number">-1</span> { margin-left:<span class="hljs-number">10</span>px; }    <span class="hljs-comment">// Set left margin to 10px for the element</span>
+
+    .m-b<span class="hljs-number">-15</span> { margin-bottom:<span class="hljs-number">15</span>px; } <span class="hljs-comment">// Set bottom margin to 15px for the element</span>
+    .m-t<span class="hljs-number">-15</span> { margin-top:<span class="hljs-number">15</span>px; }    <span class="hljs-comment">// Set top margin to 15px for the element</span>
+    .m-r<span class="hljs-number">-15</span> { margin-right:<span class="hljs-number">15</span>px; }  <span class="hljs-comment">// Set right margin to 15px for the element</span>
+    .m-l<span class="hljs-number">-15</span> { margin-left:<span class="hljs-number">15</span>px; }   <span class="hljs-comment">// Set left margin to 15px for the element</span>
+
+    .m-b<span class="hljs-number">-2</span> { margin-bottom:<span class="hljs-number">20</span>px; }  <span class="hljs-comment">// Set bottom margin to 20px for the element</span>
+    .m-t<span class="hljs-number">-2</span> { margin-top:<span class="hljs-number">20</span>px; }     <span class="hljs-comment">// Set top margin to 20px for the element</span>
+    .m-r<span class="hljs-number">-2</span> { margin-right:<span class="hljs-number">20</span>px; }   <span class="hljs-comment">// Set right margin to 20px for the element</span>
+    .m-l<span class="hljs-number">-2</span> { margin-left:<span class="hljs-number">20</span>px; }    <span class="hljs-comment">// Set left margin to 20px for the element</span>
+
+    .Mg2-text-center { text-align: center; } <span class="hljs-comment">// Set text alignment to center</span>
+    .Mg2-font-italic { font-style: italic; } <span class="hljs-comment">// Set font style to italic</span>
+
+    .Mg2-align-left{ text-align:left; }   <span class="hljs-comment">// Set text alignment to left</span>
+    .Mg2-align-right{ text-align:right; } <span class="hljs-comment">// Set text alignment to right</span>
+
+
+### Predefined template attributes
+
+There are <span class="hljs-number">4</span> pre-defined attributes you can <span class="hljs-keyword">set</span> for any action template. To use it, just include it to action template on Campaigns page:
+
+*	**{{ArticleLeft}}** Use <span class="hljs-keyword">this</span> attribute to show amount <span class="hljs-keyword">of</span> articles left before paywall appear.
+*	**{{CurrentViewCount}}** Indicates current article view
+*	**{{ExpireTimeLeft}}** Represents time before current conversation expiration
+*	**{{UserFullName}}** Use <span class="hljs-keyword">this</span> attribute <span class="hljs-keyword">for</span> output registered user name. User should be logged <span class="hljs-keyword">in</span>.
+*	**{{ArticleCost}}** - Use <span class="hljs-keyword">this</span> attribute to show price <span class="hljs-keyword">of</span> article
+
+### Buttons requirements
+
+Closing button should be a &lt; a&gt; link element. 
+It requires ‘closebtn’ <span class="hljs-class"><span class="hljs-keyword">class</span>, <span class="hljs-title">which</span> <span class="hljs-title">describes</span> <span class="hljs-title">its</span> <span class="hljs-title">appearance</span>. 
+<span class="hljs-title">Closing</span> <span class="hljs-title">button</span> <span class="hljs-title">also</span> <span class="hljs-title">must</span> <span class="hljs-title">contain</span> [<span class="hljs-title">data</span>-<span class="hljs-title">dismiss</span></span>=<span class="hljs-string">"modal"</span>] attribute, which provides <span class="hljs-keyword">default</span> closing behavior. The ‘href’ attribute may be ‘#’ or some real web address. 
+In first <span class="hljs-keyword">case</span> button has <span class="hljs-keyword">default</span> behavior and just closes the template. If ‘href’ attribute is an external link, clicking the closing button will redirect user to <span class="hljs-keyword">new</span> page using <span class="hljs-keyword">this</span> link.
+
+There is a list <span class="hljs-keyword">of</span> pre-defined data-attributes, which add appropriate behavior to any button/link. 
+
+Only one [data-mg2-action] attribute per element allowed.
+
+
+	[data-mg2-action=<span class="hljs-string">"click"</span>] <span class="hljs-comment">// will fire 'onButtonClick' Connext event. Clicking on element fire this event without any other specific behavior. All other attributes include 'onButtonClick' firing by default.</span>
+	[data-mg2-action=<span class="hljs-string">"login"</span>] <span class="hljs-comment">// will fire Connext Login/register modal</span>
+	[data-mg2-action=<span class="hljs-string">"submit"</span>] <span class="hljs-comment">// will fire initiate subscribing process. In this case, Email input with [data-mg2-input="Email"] attribute is required</span>
+	[data-mg2-action=<span class="hljs-string">"Zipcode"</span>] <span class="hljs-comment">// will fire start submitting Zipcode. In this case, Zipcode input with [data-mg2-input="Zipcode"] attribute is required</span>
+	[data-mg2-action=<span class="hljs-string">"openNewsletterWidget"</span>] <span class="hljs-comment">// will fire opening Newsletter Widget if it is available on the page</span>
+	[data-mg2-action=<span class="hljs-string">"activation"</span>] <span class="hljs-comment">// will fire Activation flow</span>
+	[data-mg2-action=<span class="hljs-string">"logout"</span>] <span class="hljs-comment">// will fire logout procedure</span>
+	[data-mg2-action=<span class="hljs-string">"connextRun"</span>] <span class="hljs-comment">// will fire Connext to run </span>
+	[data-mg2-submit=<span class="hljs-string">"login"</span>] <span class="hljs-comment">// will initiate login process. Email input with [data-mg2-input="Username"] and Password input with [data-mg2-input="Password"] attribute are required</span>
+	[data-mg2-submit=<span class="hljs-string">"janrainLogin"</span>] <span class="hljs-comment">// will open Janrain login modal if it's available</span>
+	[data-fz-btn=<span class="hljs-string">"smartAuth"</span>] <span class="hljs-comment">// will start Flittz flow if it's available</span>
+	[data-connext-userdefined] <span class="hljs-comment">// this attribute can carry any user data and transmit it within Connext events "onButtonClick", "onActionShown"and "onActionClosed"</span>
+	[data-connext-template-step], [data-connext-template-substep] <span class="hljs-comment">// define template steps and substeps. Each template should consist of at least 1 step and 1 substep inside step. Step and substep names should be unique within one template</span>
+	[data-step-display=’none / block’] <span class="hljs-comment">//define default step and substep visibility, first step and first substep should be initially visible</span>
+
+### Generic containers and Template builder requirements
+
+
+Every template type has its own predefined container and considered <span class="hljs-keyword">as</span> a non-changeable constant. 
+
+Parent container element should have general classes ‘Mg2-connext x-editable-text’. Template created <span class="hljs-keyword">with</span> Template builder consists <span class="hljs-keyword">of</span> <span class="hljs-number">2</span> parts – predefined container and inner content block. Template builder WYSIWYG area represents inner content block.
+ 
+To create template within WYSIWYG Template builder you need to create Bootstrap layout structure first and then add some content.
+
+If you want any custom template (created outside the WYSIWYG Template builder) to be available <span class="hljs-keyword">for</span> editing <span class="hljs-keyword">in</span> the Template builder, following requirements are mandatory:
+
+*	Template should have Bootstrap layout based on rows and columns <span class="hljs-keyword">with</span> standard Bootstrap classes.
+
+*	Template should have generic wrapper (modal, banner, inline or info-box) <span class="hljs-keyword">as</span> it was described above.
+
+
+*	Every template should have step-based structure and consist at least one step and one substep inside step. 
+
+Each step is represented by Bootstrap row element (div <span class="hljs-keyword">with</span> <span class="hljs-class"><span class="hljs-keyword">class</span> ‘<span class="hljs-title">row</span>’) <span class="hljs-title">with</span> &lt;<span class="hljs-title">pre</span>&gt;[<span class="hljs-title">data</span>-<span class="hljs-title">nxt</span>-<span class="hljs-title">template</span>-<span class="hljs-title">step</span></span>=’StepName’] &lt;<span class="hljs-regexp">/pre&gt; attribute and inner wrapper Bootstrap column element (div with class ’col-md-12’). Each step may consist of at least 1 substep which is represented by Bootstrap row element with attribute
+
+&lt;pre&gt;[data-nxt-template-substep=’SubstepName’]&lt;/</span>pre&gt;
+Steps and substeps should have unique attribute values, to provide correct switching between steps and substeps
+
+&lt;pre&gt;[data-nxt-template-step] 
+[data-nxt-template-substep] &lt;<span class="hljs-regexp">/pre&gt;
+
+Steps and substeps that are hidden by default should have attributes. First step and first substep should be always visible by default. Although within WYSIWYG Template builder all substeps are initially visible and ready for editing.
+
+&lt;pre&gt;[data-step-display=’none’] &lt;/</span>pre&gt;
+
+
+*	To make any content block editable within Template builder, wrap it <span class="hljs-keyword">with</span> HTML comments 
+
+&lt;!--gm-editable-region--&gt;<span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">any</span> <span class="hljs-attr">content</span> <span class="hljs-attr">block</span> <span class="hljs-attr">here</span>&gt;</span><span class="hljs-comment">&lt;!--/gm-editable-region--&gt;</span></span>
+
+Used <span class="hljs-keyword">for</span> matched fields
+
+    [data-nxt-input-match] 
+Used to show success messages
+
+    [data-nxt-form-success] 
+Used to show error messages
+
+    [data-nxt-form-error] 
+Used to setup substep width
+
+    [data-sub-step-width] 
+Used to define input element on the page
+
+    [data-nxt-input] 
+Used to define button element on the page
+
+    [data-nxt-button] 
+Used <span class="hljs-keyword">in</span> messaging templates
+
+    [data-mg2-messaging]
+    [data-mg2-container] 
+
+
+
+
+# How to
+
+## Not reset viewed articles count
+
+Connext stores information about the count <span class="hljs-keyword">of</span> articles viewed by the user. The plugin calculates count <span class="hljs-keyword">of</span> articles <span class="hljs-keyword">for</span> each conversation separately. Here is a list <span class="hljs-keyword">of</span> actions <span class="hljs-keyword">in</span> the admin site, which resets count <span class="hljs-keyword">of</span> articles <span class="hljs-keyword">for</span> one or all conversations:
+
+<span class="hljs-number">1</span>)	Select “reset articles count” checkbox during publish configuration (Configuration section) – that action cannot be undone. 
+<span class="hljs-number">2</span>)	Change selected campaign name <span class="hljs-keyword">in</span> configuration (Configuration section) – you will lose all views <span class="hljs-keyword">of</span> that campaign. In <span class="hljs-keyword">case</span> <span class="hljs-keyword">if</span> you didn’t select “reset articles count” checkbox during publish that change, views will restore when you <span class="hljs-keyword">return</span> back previous campaign <span class="hljs-keyword">in</span> configuration. 
+<span class="hljs-number">3</span>)	Remove conversation <span class="hljs-keyword">from</span> campaign (you will lose all views <span class="hljs-keyword">of</span> that conversation)
+<span class="hljs-number">4</span>)	Make a campaign <span class="hljs-keyword">import</span> <span class="hljs-keyword">with</span> the same name <span class="hljs-keyword">as</span> the campaign <span class="hljs-keyword">in</span> the active configuration, and select the <span class="hljs-string">"overwrite"</span> option. In <span class="hljs-keyword">this</span> <span class="hljs-keyword">case</span>, your campaign will be completely deleted, and a <span class="hljs-keyword">new</span> one will be created <span class="hljs-keyword">in</span> its place. This will cause the views to be dropped during the next publication
+<span class="hljs-number">5</span>)	Change siteCode <span class="hljs-keyword">of</span> current site.
+<span class="hljs-number">6</span>)	Change configCode <span class="hljs-keyword">of</span> current configuration.
+<span class="hljs-number">7</span>)	Change environment
+<span class="hljs-number">8</span>)	Change “cross domain articles count” switcher. 
+
+## Show Connext debug panel
+
+To show Connext debug panel you have to pass on Connext Init options debug attribute <span class="hljs-keyword">as</span> <span class="hljs-literal">true</span> (see **bold** below)
+
+&lt;pre&gt;<span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">code</span>&gt;</span>
+        …
+        <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>debug: true, // not required, set to true if you want to show debug panel and enable console logging<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span>
+        …
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">code</span>&gt;</span></span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span></span>
+
+			
+## Delay Connext start
+
+### Manual start 
+
+To delay Connext start manually you have to pass on Connext Init options silentmode attribute <span class="hljs-keyword">as</span> <span class="hljs-literal">true</span> 
+
+See **bold** example below
+
+NOTE: <span class="hljs-keyword">this</span> is just a piece <span class="hljs-keyword">of</span> Init <span class="hljs-function"><span class="hljs-keyword">function</span>, <span class="hljs-title">not</span> <span class="hljs-title">a</span> <span class="hljs-title">full</span> <span class="hljs-title">version</span>
+
+&lt;<span class="hljs-title">pre</span>&gt;&lt;<span class="hljs-title">code</span>&gt;
+<span class="hljs-title">var</span> <span class="hljs-title">mg2Connext</span> = <span class="hljs-title">Connext</span>.<span class="hljs-title">init</span>(<span class="hljs-params">{
+        …
+        &lt;b&gt;silentmode: true, <span class="hljs-regexp">//</span> not required, define it for a special mode, waiting till someone will manually start Connext with <span class="hljs-string">'Connext.run();'</span>&lt;<span class="hljs-regexp">/b&gt;
+        …
+});
+&lt;/</span>code&gt;&lt;<span class="hljs-regexp">/pre&gt;
+
+After that at any place in the code you can use following command to start Connext.
+
+    Connext.Run();
+
+### Promise based start
+
+To delay Connext start based on promise you have to define runSettings on Connext Init options 
+
+*	You have to pass promise as a runPromise itself based on which resolution Connext will start
+*	We recommend to define also runOffset value in order to start Connnext even if  promise will not be resolved.
+*	Whether to define onRunPromiseResolved and onRunPromiseRejected it’s up to every client, those are just appropriate event callbacks. It make sense to define them if you want to subscribe on those events
+
+See **bold** example below
+
+NOTE: this is just a piece of Init function, not a full version
+
+&lt;pre&gt;&lt;code&gt;
+var mg2Connext = Connext.init({
+		…
+		&lt;b&gt;runSettings: {	/</span><span class="hljs-regexp">/ not required, define it for promise resolve based Connext start
+			runPromise: PROMISE_OBJECT,
+			runOffset: 0,
+			onRunPromiseResolved: function() {
+				console.info('Promise resolved')
+			},
+			onRunPromiseRejected: function() {
+				console.info('Promise rejected');
+			}
+		},
+		…
+});&lt;/</span>b&gt;
+&lt;<span class="hljs-regexp">/code&gt;&lt;/</span>pre&gt;
+
+## Integrate with Flittz
+
+To integrate Connext with Flittz you have to pass on Connext Init options integrateFlittz attribute as true. In this case you may skip defining attribute silentmode (it will be ignored and set internally as true</span>).
+
+<span class="hljs-title">See</span> **<span class="hljs-title">bold</span>** <span class="hljs-title">example</span> <span class="hljs-title">below</span>
+
+<span class="hljs-title">NOTE</span>: <span class="hljs-title">this</span> <span class="hljs-title">is</span> <span class="hljs-title">just</span> <span class="hljs-title">a</span> <span class="hljs-title">piece</span> <span class="hljs-title">of</span> <span class="hljs-title">Init</span> <span class="hljs-title">function</span>, <span class="hljs-title">not</span> <span class="hljs-title">a</span> <span class="hljs-title">full</span> <span class="hljs-title">version</span>
+&lt;<span class="hljs-title">pre</span>&gt;&lt;<span class="hljs-title">code</span>&gt;
+<span class="hljs-title">var</span> <span class="hljs-title">mg2Connext</span> = <span class="hljs-title">Connext</span>.<span class="hljs-title">init</span>(<span class="hljs-params">{
+		…
+		&lt;b&gt;integrateFlittz: true, <span class="hljs-regexp">//</span> not required, set to true if you want to integrate with Flittz easily&lt;<span class="hljs-regexp">/b&gt;
+                 …
+});
+&lt;/</span>code&gt;&lt;<span class="hljs-regexp">/pre&gt;
+
+Then on a template button/</span>link you should put the following data attribute that will fire Flittz out of a silentmode:
+
+    [data-fz-btn=<span class="hljs-string">"smartAuth"</span>]
+
+## Integrate with <span class="hljs-number">3</span>rd party Account service
+
+To Integrate ConneXt with <span class="hljs-number">3</span>rd party Account services you have to define two functions inside the authSettings attribute on Connext Init options: CalculateAuthStatusFunc and GetAuthProfileFunc
+
+*	CalculateAuthStatusFunc is used to determine current user status. This function should return JQuery Deferred’s promise with user status argument. Supported user statuses are available in Connext.Common.USER_STATES object.
+
+
+        USER_STATES: {
+                NotLoggedIn: <span class="hljs-string">"Logged Out"</span>,
+                LoggedIn: <span class="hljs-string">"Logged In"</span>,
+                NoActiveSubscription: <span class="hljs-string">"No Active Subscription"</span>,
+                SubscribedNotEntitled: <span class="hljs-string">"Subscribed Not Entitled"</span>,
+                Subscribed: <span class="hljs-string">"Subscribed"</span>
+        }
+
+*	GetAuthProfileFunc is used to get logged in user’s data. This function should return JQuery Deferred’s promise with user data object argument. This object should have two obligatory properties: MasterId – user’s id and DisplayName.
+
+See Init **bold** example below:
+
+NOTE: this is just a piece of Init function, not a full version
+
+&lt;pre&gt;&lt;code&gt;
+    &lt;b&gt;var CalculateAuthStatusFunc = function (</span>) </span>{
+        <span class="hljs-keyword">var</span> deferred = $.Deferred();
+        <span class="hljs-keyword">if</span> (<span class="hljs-comment">/*some condition*/</span>) {
+            deferred.resolve(CnnXt.Common.USER_STATES.LoggedIn);
+        }
+        <span class="hljs-keyword">return</span> deferred.promise();
+    }
+
+    <span class="hljs-keyword">var</span> GetAuthProfileFunc = <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) </span>{
+        <span class="hljs-keyword">var</span> deferred = $.Deferred();
+        deferred.resolve({
+            <span class="hljs-attr">MasterId</span>: id,
+            <span class="hljs-attr">DisplayName</span>: name
+        });
+        <span class="hljs-keyword">return</span> deferred.promise();
+    }&lt;<span class="hljs-regexp">/b&gt;
+
+
+var mg2Connext = Connext.init({
+		&lt;b&gt;…
+		authSettings: {
+			CalculateAuthStatusFunc: CalculateAuthStatusFunc,
+            		GetAuthProfileFunc: GetAuthProfileFunc
+		},
+                 …
+});&lt;/</span>b&gt;
+<span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span></span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">code</span>&gt;</span></span>
+
+## Integrate <span class="hljs-keyword">with</span> Newsletter widget
+
+To integrate Connext <span class="hljs-keyword">with</span> Newsletter widget you can initialize Connext <span class="hljs-keyword">in</span> any available way (there is no specific Init setup <span class="hljs-keyword">for</span> Newsletter integration)
+
+On a template button/link you should put the following data attribute that will fire automatically Newsleter widget <span class="hljs-keyword">if</span> it is available on a page:
+
+    [data-mg2-action=<span class="hljs-string">"openNewsletterWidget"</span>] <span class="hljs-comment">// will fire opening Newsletter Widget if it is available on the page</span>
+
+## Setup Activation flow
+
+### Activation <span class="hljs-keyword">in</span> a conversation
+
+To setup Activation flow inside the normal conversations flow you need to define Activation template <span class="hljs-keyword">for</span> each conversation where you want flow to be triggered on user’s demand.
+
+To initialize Connext <span class="hljs-keyword">for</span> <span class="hljs-keyword">this</span> mode you can use any available way (there is no specific Init setup <span class="hljs-keyword">for</span> <span class="hljs-keyword">this</span> mode).
+
+In <span class="hljs-keyword">this</span> mode Activation modal will NOT show until clicking on any link/button <span class="hljs-keyword">with</span> the following data attribute: 
+
+    [data-mg2-action=<span class="hljs-string">"activation"</span>] <span class="hljs-comment">// will fire Activation flow</span>
+
+We can <span class="hljs-keyword">set</span> this attribute for any template in the HTML Editor (in action settings).
+
+NOTE: In case if no Activation template is defined for a conversation, nothing will fire even if user will click on the link with “activation” data attribute.
+
+
+### Activation only configuration
+
+To setup Activation only configuration you need to turn ON this mode on Connext Admin Configurations section. You will need to define as well Activation template and product that will be used for Activation.
+
+#### Normal mode
+
+To initialize Connext for Activation only mode on silentmode you have to pass on Connext Init options silentmode attribute as false (or do not define this attribute since false is default value for it). 
+
+See **bold** example below
+
+&lt;pre&gt;&lt;code&gt;
+NOTE: this is just a piece of Init function, not a full version
+var mg2Connext = Connext.init({
+		…
+		&lt;b&gt;silentmode: <span class="hljs-literal">false</span>, <span class="hljs-comment">// not required, define it for a special mode, waiting till someone will manually start Connext with 'Connext.run();'&lt;/b&gt;</span>
+                 …
+});
+<span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span></span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">code</span>&gt;</span></span>
+
+In <span class="hljs-keyword">this</span> mode Activation modal will show immediately after Connext will start. We cannot close modal <span class="hljs-keyword">in</span> <span class="hljs-keyword">this</span> mode.
+
+#### Silent mode
+To initialize Connext <span class="hljs-keyword">for</span> Activation only mode on silentmode you have to pass on Connext Init options silentmode attribute <span class="hljs-keyword">as</span> <span class="hljs-literal">true</span>. 
+
+See **bold** example below
+
+&lt;pre&gt;<span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">code</span>&gt;</span>
+NOTE: this is just a piece of Init function, not a full version
+var mg2Connext = Connext.init({
+		…
+		<span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>silentmode: true, // not required, define it for a special mode, waiting till someone will manually start Connext with 'Connext.run();'<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span>
+                 …
+});
+<span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span></span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">code</span>&gt;</span></span>
+
+In <span class="hljs-keyword">this</span> mode Activation modal will NOT show until clicking on any link/button <span class="hljs-keyword">with</span> the following data attribute: 
+
+    [data-mg2-action=<span class="hljs-string">"connextRun"</span>]
+
+We can <span class="hljs-keyword">set</span> this attribute for any template in the HTML Editor (in action settings).
+
+ 
+# OBJECTS DETAILS
+
+## Action:
+
+### Example:
+
+    ActionType: “Paywall”
+    ActionTypeId: 3
+    Description: "Change to new modal paywall"
+    Name: "Email sub paywall"
+    Order: 1
+    UserDefinedData: “user def data”
+
+
+### Child objects:
+
+**ActionType**
+
+*Type:* STRING
+
+*Description:* string value of action type. Can be <span class="hljs-keyword">set</span> up in admin. 
+
+
+**ActionTypeId**
+&lt;br&gt;
+*Type:* INT
+&lt;br&gt;
+*Description:* Id of Action’s type. Can be selected on Campaign page in admin.
+
+List of types:
+&lt;br&gt;
+1: Banner
+&lt;br&gt;
+2: Modal
+&lt;br&gt;
+3: Paywall
+&lt;br&gt;
+4: Inline
+&lt;br&gt;
+6: Small info box
+&lt;br&gt;
+7: JS Call
+&lt;br&gt;
+11: Newsletter
+
+**Description**
+&lt;br&gt;
+*Type:* STRING
+&lt;br&gt;
+*Description:* Description of current action. Can be <span class="hljs-keyword">set</span> up in admin. 
+
+**Name**
+&lt;br&gt;
+*Type:* STRING
+&lt;br&gt;
+*Description:* Name of current action. Can be <span class="hljs-keyword">set</span> up in admin.
+
+**Order**
+&lt;br&gt;
+*Type:* INT
+&lt;br&gt;
+*Description:* Order of current action in conversation.
+
+**UserDefinedData**
+
+*Type:* STRING
+
+*Description:* user defined data. Can be <span class="hljs-keyword">set</span> up in admin. 
+
+ 
+## Conversation
+
+### Example: 
+
+    Actions:(6) [{…}, {…}, {…}, {…}, {…}, {…}]
+    Name: <span class="hljs-string">"fgd"</span>
+    Order: <span class="hljs-number">1</span>
+    Properties:
+        ArticleLeft: <span class="hljs-number">0</span>
+        <span class="hljs-built_in">Date</span>:
+            Ended: <span class="hljs-literal">null</span>
+            Expiration: <span class="hljs-literal">null</span>
+            Started: “Thu Jun <span class="hljs-number">07</span> <span class="hljs-number">2018</span> <span class="hljs-number">17</span>:<span class="hljs-number">30</span>:<span class="hljs-number">43</span> GMT+<span class="hljs-number">0300</span>”
+        PaywallInfo:
+            ArticleLeft: 
+                Conversation: “unlimited”,
+                <span class="hljs-attr">Meter</span>: “unlimited”
+            Limit:
+                Conversation: “unlimited”,
+                <span class="hljs-attr">Meter</span>: “unlimited”
+            MinView: ”Meter” 
+        PaywallLimit: <span class="hljs-string">"1"</span>
+        Views: <span class="hljs-number">7</span>,
+        <span class="hljs-attr">ViewType</span>: “Meter”
+
+
+### Child options: 
+
+**Actions**&lt;br&gt;
+*Type:* ARRAY&lt;br&gt;
+*Description:* array of [actions](#action)&lt;br&gt;
+
+**Name**&lt;br&gt;
+*Type:* STRING&lt;br&gt;
+*Description:* Name of conversation 
+
+**Order**&lt;br&gt;
+*Type:* INT&lt;br&gt;
+*Description:* Order number of conversation in campaign
+
+**Properties**&lt;br&gt;
+*Type:* OBJECT&lt;br&gt;
+*Description:* This object contains properties of conversation
+
+*Child properties:*
+
+##### ArticleLeft&lt;br&gt;
+*Type:* INT/STRING&lt;br&gt;
+*Description:* Count of articles user can read before paywall. Usually it is a number (INT), but this value can have string value ‘unlimited’
+
+##### Date&lt;br&gt;
+*Type:* OBJECT&lt;br&gt;
+*Description:* This object contains information about dates.
+
+Properties of object:	
+
+
+| Name of property |   Type   | Can be null | Can be not defined |                  Description                   | Possible values  |
+|------------------|----------|-------------|--------------------|------------------------------------------------|------------------|
+| Ended            | DATETIME | YES         | NO                 | When this conversation was expired last time   | DATETIME or null |
+| Expiration       | DATETIME | YES         | NO                 | When this conversation should expire           | DATETIME or null |
+| Started          | DATETIME | YES         | NO                 | When this conversation was started             | DATETIME or null |
+
+
+##### PaywallLimit&lt;br&gt;
+*Type:* STRING&lt;br&gt;
+*Description:* Number of first article plugin will block. 
+ 
+##### Views&lt;br&gt;
+*Type:* INT&lt;br&gt;
+*Description:* Count of viewed articles.
+
+
+
+ 
+## Campaign
+
+### Example:
+
+Conversations:{
+	Free:[{…}]
+	Metered:(2) [{…}, {…}]
+	Premium:[{…}]
+},
+Name:"test"
+
+
+
+
+### Child objects:
+
+**Conversations:**&lt;br&gt;
+*Type:* OBJECT&lt;br&gt;
+*Description:* Can contain 3 properties: Free, Metered and Premium. All of them are arrays of [conversations](#conversations).
+
+**Name:**&lt;br&gt;
+*Type:* STRING&lt;br&gt;
+*Description:* Name of campaign.
+
+
+ 
+## Segment
+
+### Example:
+
+	SegmentType:"UserState"
+
+### Child objects:
+
+**SegmentType**&lt;br&gt;
+*Type:* STRING&lt;br&gt;
+*Description:* Type of segment. Can be: | AdBlock | ArticleAge | Device Type | Flittz Status | Geo | Hidden Field 
+| Incognito Mode | JSVar | Meta | Newsletter Reader | Newsletter Session 
+| Promise | Subdomain | URL Mask | URL Param | User State | 
+
+
+
+ 
+## Rule
+
+### Example: 
+
+	Description:""
+	MeterLevelId:2
+	Name:"TestDD_DM_Rule"
+	Priority:1
+	Segments:(10) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+
+
+### Child objects:
+
+**Description**&lt;br&gt;
+*Type:* STRING	&lt;br&gt;
+*Description:* Description of rule
+
+**MeterLevelId**&lt;br&gt;
+*Type:* INT	&lt;br&gt;
+*Description:* Id of meter level 
+
+**Name**&lt;br&gt;
+*Type:* STRING&lt;br&gt;	
+*Description:* Name of rule
+
+**Priority**&lt;br&gt;
+*Type:* INT	&lt;br&gt;
+*Description:* Priority of rule
+
+**Segments**&lt;br&gt;
+*Type:* ARRAY	&lt;br&gt;
+*Description:* Array of [segments](#segment)
+ 
+## DynamicMeter
+
+### Example:
+
+	Active:true
+	Description:""
+	Name:"TestDD_DM"
+	Rules:(2) [{…}, {…}]
+
+### Child objects:
+
+**Active**&lt;br&gt;
+*Type:* BOOLEN	&lt;br&gt;
+*Description:* is this dynamic meter active
+
+**Description**&lt;br&gt;
+*Type:* STRING	&lt;br&gt;
+*Description:* Description of dynamic meter
+
+**Name**&lt;br&gt;
+*Type:* STRING	&lt;br&gt;
+*Description:* Name of dynamic meter
+
+**Rules**&lt;br&gt;
+*Type:* ARRAY	&lt;br&gt;
+*Description:* Array of [rules](#rule)
+
+
+
+ 
+## Client
+
+### Example:
+
+	Active:true
+	Code:"Newsday"
+	Name:"Newsday"
+
+### Child objects: 
+
+**Active**&lt;br&gt;
+*Type:* BOOLEN	&lt;br&gt;
+*Description:* is this client active
+
+**Code**&lt;br&gt;
+*Type:* STRING	&lt;br&gt;
+*Description:* code of this client
+
+**Name**&lt;br&gt;
+*Type:* STRING	&lt;br&gt;
+*Description:* Name of this client
+
+
+
+ 
+## Site
+
+### Example:
+
+	Active:true
+	Client:{id: 8, Name: "Newsday", Code: "Newsday", …}
+	RegistrationTypeId:5
+	SiteCode:"NSDY"
+
+### Child objects: 
+
+**Active**&lt;br&gt;
+*Type:* BOOLEN	&lt;br&gt;
+*Description:* is this site active
+
+**Client**&lt;br&gt;
+*Type:* OBJECT	&lt;br&gt;
+*Description:* [Client](#client) object
+
+**RegistrationTypeId**&lt;br&gt;
+*Type:* INT	&lt;br&gt;
+*Description:* Id of site’s registration type
+
+**SiteCode**&lt;br&gt;
+*Type:* STRING	&lt;br&gt;
+*Description:* Code of current site
+ 
+
+
+
+
+## Settings
+
+*Type:* OBJECT	&lt;br&gt;
+*Can be null:* NO&lt;br&gt;
+*Can be not defined:* NO&lt;br&gt;
+*Description:* This object contains settings of current configuration
+
+### Example:
+    ActivationOnlyConfiguration: false
+    Code: "NSDY"
+    DefaultMeterLevelId: 2
+    DefaultProduct: null
+    LastPublishDate: 2019-03-04T11:03:28+03:00 
+    Name: "Test"
+    ReturnUrl: null
+    Site: {Active: true, RegistrationTypeId: 1, SiteCode: "TNS", Client: {…}}
+    UseParentDomain: false
+
+
+### Child objects: 
+
+**Code**&lt;br&gt;
+Type: STRING&lt;br&gt;
+Description: Code of configuration
+
+
+**DefaultMeterLevel**&lt;br&gt;
+*Type:* INT&lt;br&gt;
+*Description:* Id of default meter level
+
+**DefaultProduct**&lt;br&gt;
+*Type:* STRING&lt;br&gt;
+*Description:* Value of default product
+
+**LastPublishDate**&lt;br&gt;
+*Type:* STRING&lt;br&gt;
+*Description:* Date of latest publish of current configuration
+
+**Name**&lt;br&gt;
+*Type:* STRING&lt;br&gt;
+*Description:* Name of current configuration
+
+**ReturnUrl**&lt;br&gt;
+*Type:* STRING&lt;br&gt;
+*Description:* Default return URL value
+
+**Site**&lt;br&gt;
+*Type:* OBJECT&lt;br&gt;
+*Description:* [Site](#site) object
+
+
+**ActivationOnlyConfiguration** &lt;br&gt;
+*Type:* BOOLEAN&lt;br&gt;
+*Description:* Is it activation only configuration
+
+**UseParentDomain**&lt;br&gt;
+*Type:* BOOLEAN&lt;br&gt;
+*Description:* Is cross domain logic turned on
+
+
+ 
+## AllowedIPlistSets
+
+*Type:* ARRAY&lt;br&gt;
+*Can be null:* NO&lt;br&gt;
+*Can be not defined:* NO&lt;br&gt;
+*Description:* array of allowed IP lists
+
+
+### Example:
+
+	0:
+	Active:true
+	CodesAreNotRequired:false
+	Name:"IP list 1"
+	1:{Name: "dgjdfhjkdfh", Active: true…}
+
+### Details of item of array: 
+
+**Active**&lt;br&gt;
+*Type:* BOOLEN	&lt;br&gt;
+*Description:* is this allowed IP list active
+
+**CodesAreNotRequired**&lt;br&gt;
+*Type:* BOOLEN	&lt;br&gt;
+*Description:* is this allowed require codes
+
+**Name**&lt;br&gt;
+*Type:* STRING 	&lt;br&gt;
+*Description:* Name of allow IP list set
+
+
+ 
+## Configuration
+
+### Example:
+
+	AllowedIPlistSets:(2) [{…}, {…}]
+	Campaign:{Name: "-&gt; Campaign for Demos", Conversations: {…}}
+	DynamicMeter:{Active: true, Description: null, Name: "All premium meter", Rules: Array(1)}
+	Settings:{Code: "QWE", DefaultMeterLevelId: 2, DefaultProduct: null, LastPublishDate: Thu Jun 07 2018 19:00:13 GMT+0300 (Russia Standard Time), Name: "TestConfig1", …}
+	Site:{Active: true, RegistrationTypeId: 1, SiteCode: "TNS", Client: {…}}
+
+### Child objects:
+
+**Campaign**&lt;br&gt;
+*Type:* OBJECT 	&lt;br&gt;
+*Description:* [Campaign](#campaign) object
+
+**DynamicMeter**&lt;br&gt;
+*Type:* OBJECT 	&lt;br&gt;
+*Description:* [DynamicMeter](#dynamicmeter) object
+
+**Settings**&lt;br&gt;
+*Type:* OBJECT 	&lt;br&gt;
+*Description:* [Settings](#settings) object
+
+**Site**&lt;br&gt;
+*Type:* OBJECT&lt;br&gt; 	
+*Description:* [Site](#site) object
+
+**AllowedIPlistSets** &lt;br&gt;
+*Type:* ARRAY 	&lt;br&gt;
+*Description:* AllowedIPlistSets array
+
+ 
+## UserProfile
+
+*Type:* OBJECT &lt;br&gt;	
+*Description:* Profile of user from 3rd party authentication system
+
+### Example:
+
+Auth0:https://auth0.com/docs/user-profile/user-profile-structure
+
+	clientID:"qaM1sDGqd4HYHfXoaRtb7wNHL0Y6lqb8"
+	created_at:"2018-04-09T08:49:09.954Z"
+	email:"lava@marketingg2.com"
+	email_verified:false
+	identities:Array(1)
+	0:
+		connection:"Username-Password-Authentication"
+		isSocial:false
+		provider:"auth0"
+		user_id:"5acb290544c2427e1fd9e199"
+	name:"lava@marketingg2.com"
+	nickname:"lava"
+	picture:"https://s.gravatar.com/avatar/5a3afdfc98545b70af740ef5f1218827?s=480&amp;r=pg&amp;d=https%3A%2F%2Fcdn.auth0.com%2Favatars%2Fla.png"
+	sub:"auth0|5acb290544c2427e1fd9e199"
+	updated_at:"2018-04-09T08:49:10.346Z"
+	user_id:"auth0|5acb290544c2427e1fd9e199"
+	user_metadata:
+		displayName:"lava"
+		mg2:
+				has_subscription:false
+
+Janrain: 
+
+	null
+
+MG2: 
+
+	null	
+
+Custom: 
+
+	DisplayName:"TESTTSET123@MAILINATOR.COM"
+	MasterId:"bc76c14b05a5f9ef734dc50152e48aa2"
+
+### Details:
+
+This object plugin is returned from 3rd party system and storing in Local Storage. &lt;br&gt;
+Structure of auth0 profile: https://auth0.com/docs/user-profile/user-profile-structure
+
+For Janrain and MG2 authentication systems plugin is not storing profile of user. &lt;br&gt;
+For Custom authentication system plugin can store any custom data.
+
+
+ 
+## UserData
+
+*Type:* OBJECT 	&lt;br&gt;
+*Can be null:* YES&lt;br&gt;
+*Can be not defined:* NO&lt;br&gt;
+*Description:* Profile of user from account services
+
+### Example:
+    AuthSystem: "MG2"
+    DigitalAccess:
+        AccessLevel:
+            IsPremium: true
+            IsPurchase: false
+            IsUpgrade: false
+        EEditionUrl: null
+        Errors: null
+        IsAuthorized: true
+        Subscription:
+            AccountNumber: "1353748"
+            FirstName: "RACHAEL"
+            HouseHoldSubscriptionLevel: 10
+            LastName: "DUNBAR"
+            PaperCode: "MERC"
+        Success: true
+    IgmRegID: "z3yFrUU%2bgyQ%3d"
+    MasterId: "200000"
+    OwnedSubscriptions:
+        0:
+            AccountNumber: "1353748"
+            FirstName: "RACHAEL"
+            HouseHoldSubscriptionLevel: 10
+            LastName: "DUNBAR"
+            PaperCode: "MERC"
+    UserToken: null
+
+
+### Child objects:
+
+**AuthSystem**&lt;br&gt;
+*Type:* STRING 	&lt;br&gt;
+*Can be null:* YES&lt;br&gt;
+*Can be not defined:* YES&lt;br&gt;
+*Description:* Type of authentication system. &lt;br&gt;
+*Possible values:* MG2  | Auth0 |  Janrain | Custom
+
+**DigitalAccess**&lt;br&gt;
+*Type:* OBJECT | STRING 	&lt;br&gt;
+*Can be null:* YES&lt;br&gt;
+*Can be not defined:* YES&lt;br&gt;
+*Description:* Object contains response from DigitalAccess endpoint of Account services API.  
+
+##### Examples:
+
+	DigitalAccess:
+        AccessLevel:
+            IsPremium:true
+            IsPurchase:false
+            IsUpgrade:false
+        EEditionUrl:null
+        Errors:null
+        IsAuthorized:true
+        Subscription:
+            AccountNumber:"1353748"
+            DateStop:Fri Jun 15 2018 13:26:59 GMT+0300 (Russia Standard Time) {}
+            FirstName:"RACHAEL"
+            HouseHoldSubscriptionLevel:10
+            LastName:"DUNBAR"
+            PaperCode:"MERC"
+        Success:true
+
+**IgmRegID**&lt;br&gt;
+*Type:* STRING 	&lt;br&gt;
+*Description:* Value of cookie for supporting SSO (for MG2 authentication system)
+
+**MasterId**&lt;br&gt;
+*Type:* STRING 	&lt;br&gt;
+*Description:* customer registration id
+
+**Subscriptions**&lt;br&gt;
+*Type:* ARRAY	&lt;br&gt;
+*Description:* array of subscription objects
+
+##### Example of structure: 
+
+	Subscriptions:
+	OwnedSubscriptions:Array(1)
+	0:
+	AccountNumber:"1353748"
+	FirstName:"RACHAEL"
+	HouseHoldSubscriptionLevel:10
+	LastName:"DUNBAR"
+	PaperCode:"MERC"
+
+**UserToken**&lt;br&gt;
+*Type:* STRING	&lt;br&gt;
+*Can be null:* YES&lt;br&gt;
+*Can be not defined:* YES&lt;br&gt;
+*Description:* Authentication token of user.
+</div></code></pre>
+
+</body>
+</html>

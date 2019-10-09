@@ -399,39 +399,40 @@ blockquote {
 <p>The initialization code should be executed when content of the page is loaded.<br>
 To get code of initialization connext  contact please with your project manager.</p>
 <p>Here is an example of initialization object:</p>
-<pre><code>		siteCode: SITECODE,
-		configCode: CONFIGCODE,   	
-		environment: ENVIRONMENT,
-		attr: ATTR, // not required, verify with MG2 whether need to define it
-		settingsKey: KEY, // not required, verify with MG2 whether need to define it
-		debug: false, // not required, set to true if you want to show debug panel and enable console logging
-		integrateFlittz: false, // not required, set to true if you want to integrate with Flittz easily
-		silentmode: false, // not required, define it for a special mode, waiting till someone will manually start Connext with 'Connext.Run();'
-		authSettings: {	// not required, define it for 3rd party account services, see more details under authSettings description below
-			auth0Lock: AUTH0_LOCK_OBJECT,
-			domain: DOMAIN
-		},
-		runSettings: {	// not required, define it for promise resolve based Connext start
-			runPromise: PROMISE_OBJECT,
-			runOffset: 0,
-			onRunPromiseResolved: function() {
-				console.info('Promise resolved')
+<pre class="hljs"><code><div>	
+			siteCode: SITECODE,
+			<span class="hljs-attr">configCode</span>: CONFIGCODE,
+			<span class="hljs-attr">environment</span>: ENVIRONMENT,
+			<span class="hljs-attr">attr</span>: ATTR, <span class="hljs-comment">// not required, verify with MG2 whether need to define it</span>
+			settingsKey: KEY, <span class="hljs-comment">// not required, verify with MG2 whether need to define it</span>
+			debug: <span class="hljs-literal">false</span>, <span class="hljs-comment">// not required, set to true if you want to show debug panel and enable console logging</span>
+			integrateFlittz: <span class="hljs-literal">false</span>, <span class="hljs-comment">// not required, set to true if you want to integrate with Flittz easily</span>
+			silentmode: <span class="hljs-literal">false</span>, <span class="hljs-comment">// not required, define it for a special mode, waiting till someone will manually start Connext with 'Connext.Run();'</span>
+			authSettings: {	<span class="hljs-comment">// not required, define it for 3rd party account services, see more details under authSettings description below</span>
+				auth0Lock: AUTH0_LOCK_OBJECT,
+				<span class="hljs-attr">domain</span>: DOMAIN
 			},
-			onRunPromiseRejected: function() {
-				console.info('Promise rejected');
+			<span class="hljs-attr">runSettings</span>: {	<span class="hljs-comment">// not required, define it for promise resolve based Connext start</span>
+				runPromise: PROMISE_OBJECT,
+				<span class="hljs-attr">runOffset</span>: <span class="hljs-number">0</span>,
+				<span class="hljs-attr">onRunPromiseResolved</span>: <span class="hljs-function"><span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) </span>{
+					<span class="hljs-built_in">console</span>.info(<span class="hljs-string">'Promise resolved'</span>)
+				},
+				<span class="hljs-attr">onRunPromiseRejected</span>: <span class="hljs-function"><span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) </span>{
+					<span class="hljs-built_in">console</span>.info(<span class="hljs-string">'Promise rejected'</span>);
+				}
+			},	
+			<span class="hljs-comment">//below section of callbacks is not required, you can leave any of that callback</span>
+			publicEventHandlers: {
+				<span class="hljs-attr">onInit</span>: <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">e</span>) </span>{ },
+				<span class="hljs-attr">onMeterLevelSet</span>: <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">e</span>) </span>{
+					<span class="hljs-built_in">console</span>.info(<span class="hljs-string">'onMeterLevelSet.Callback'</span>, e);
+				},
+				<span class="hljs-attr">NameOfEvent</span>: <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">e</span>) </span>{
+					<span class="hljs-comment">//some JS code</span>
+				},
 			}
-		},	
-		//below section of callbacks is not required, you can leave any of that callback
-		publicEventHandlers: {
-			onInit: function (e) { },
-			onMeterLevelSet: function (e) {
-				console.info('onMeterLevelSet.Callback', e);	
-			},
-			NameOfEvent: function (e) {
-				//some JS code
-			},
-		}
-</code></pre>
+</div></code></pre>
 <h1 id="options">Options</h1>
 <p>In the example below you can see that comma-separated as a JS-object should (Options object) be passed to Connext Init method, it should be comma-separated as a JS-object. Options object has the following properties:</p>
 <h3 id="sitecode">siteCode</h3>
@@ -490,33 +491,33 @@ It is supposed to be used if we want Connext to start after any initial process 
 <p><em>Version added: 1.15</em></p>
 <p>A list of handlers of events. That option allows to subscribe on any public event (including the Context events). Connext is catching native JS events on “document” object.</p>
 <p>Example of initialization code:</p>
-<pre><code>$(document).ready(function () {
-	var mg2Connext = Connext.init({
-		siteCode: SITECODE,
-		configCode: CONFIGCODE,   	
-		publicEventHandlers: {
-			NameOfEvent: function (eventData) {
-				//js code
-			},
-			onInit: function (e) { },
-			onMeterLevelSet: function (e) {
-				console.info('onMeterLevelSet.Callback', e);
-			},
-		}
+<pre class="hljs"><code><div>	$(<span class="hljs-built_in">document</span>).ready(<span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) </span>{
+		<span class="hljs-keyword">var</span> mg2Connext = Connext.init({
+			<span class="hljs-attr">siteCode</span>: SITECODE,
+			<span class="hljs-attr">configCode</span>: CONFIGCODE,   	
+			<span class="hljs-attr">publicEventHandlers</span>: {
+				<span class="hljs-attr">NameOfEvent</span>: <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">eventData</span>) </span>{
+					<span class="hljs-comment">//js code</span>
+				},
+				<span class="hljs-attr">onInit</span>: <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">e</span>) </span>{ },
+				<span class="hljs-attr">onMeterLevelSet</span>: <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">e</span>) </span>{
+					<span class="hljs-built_in">console</span>.info(<span class="hljs-string">'onMeterLevelSet.Callback'</span>, e);
+				},
+			}
+		});
 	});
-});			 
-</code></pre>
+</div></code></pre>
 <p>Example of event trigger:</p>
-<pre><code>//for old versions of browsers  
-//https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent
-//https://developer.mozilla.org/en-US/docs/Web/API/Event
-var event = document.createEvent('Event');
-event.initEvent('EventName', eventData, true);
+<pre class="hljs"><code><div>	<span class="hljs-comment">//for old versions of browsers  </span>
+	<span class="hljs-comment">//https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent</span>
+	<span class="hljs-comment">//https://developer.mozilla.org/en-US/docs/Web/API/Event</span>
+	<span class="hljs-keyword">var</span> event = <span class="hljs-built_in">document</span>.createEvent(<span class="hljs-string">'Event'</span>);
+	event.initEvent(<span class="hljs-string">'EventName'</span>, eventData, <span class="hljs-literal">true</span>);
 
-//for new version of browser 
-var event = new Event('EventName');
-document.dispatchEvent(event);
-</code></pre>
+	<span class="hljs-comment">//for new version of browser </span>
+	<span class="hljs-keyword">var</span> event = <span class="hljs-keyword">new</span> Event(<span class="hljs-string">'EventName'</span>);
+	<span class="hljs-built_in">document</span>.dispatchEvent(event);
+</div></code></pre>
 <p></p>
 <h1 id="public-methods-properties">Public Methods &amp; Properties</h1>
 <p>ConneXt has a list of public methods that you can use:</p>
@@ -551,19 +552,21 @@ Can be null: NO
 <pre><code>Connext.GetOptions()
 </code></pre>
 <p><strong>Response structure:</strong></p>
-<pre><code>
-Attr:"set1"          				// see <a href="#attr">details</a>
-ConfigCode:"MG2CONFIGCODE" 			// see <a href="#configcode">details</a>
-ConfigSettings: object 					// see <a href="#settings">details</a>
-CurrentMeterLevelId:2	//current MeterLevelId. This value is filling during connext workflow
-Debug:false				// see <a href="#debug">details</a>
-Environment:"prod"				// see <a href="#environment">details</a>
-IntegrateFlittz:false			// see <a href="#integrateflittz">details</a>
-SettingsKey:null				// see <a href="#settingskey">details</a>
-Silentmode:false				// see <a href="#silentmode">details</a>
-SiteCode:"demo"				// see <a href="#sitecode">details</a>
-PublicEventHandlers: {onNotAuthorized: ƒ, onAuthorized: ƒ} //see <a href="#PublicEventHandlers">details</a>
-</code></pre>
+<pre>
+	<code>
+		Attr:"set1"          				// see <a href="#attr">details</a>
+		ConfigCode:"MG2CONFIGCODE" 			// see <a href="#configcode">details</a>
+		ConfigSettings: object 					// see <a href="#settings">details</a>
+		CurrentMeterLevelId:2	//current MeterLevelId. This value is filling during connext workflow
+		Debug:false				// see <a href="#debug">details</a>
+		Environment:"prod"				// see <a href="#environment">details</a>
+		IntegrateFlittz:false			// see <a href="#integrateflittz">details</a>
+		SettingsKey:null				// see <a href="#settingskey">details</a>
+		Silentmode:false				// see <a href="#silentmode">details</a>
+		SiteCode:"demo"				// see <a href="#sitecode">details</a>
+		PublicEventHandlers: {onNotAuthorized: ƒ, onAuthorized: ƒ} //see <a href="#PublicEventHandlers">details</a>
+	</code>
+</pre>
 <h3 id="getversion">GetVersion()</h3>
 <p>This method returns version of a plugin</p>
 <pre><code>Connext.GetVersion()
@@ -603,7 +606,7 @@ Can be null: YES
 <h3 id="getsessionlogsn">GetSessionLogs(n)</h3>
 <p>Function argument:  INT, not required – count of rows.</p>
 <p>This method returns plugin’s logs.  If argument is null – method returns all logs. The first row in response is metadata of user.</p>
-<pre><code>	`Connext.Logger.GetSessionLogs(1)`
+<pre><code>`Connext.Logger.GetSessionLogs(1)`
 </code></pre>
 <p>The response structure:</p>
 <pre><code>[&quot;USER META:{&quot;deviceType&quot;:&quot;Desktop&quot;,&quot;OS&quot;:&quot;windows&quot;,&quot;…6546020525649cb926d68a333&quot;,&quot;currentMeterLevel&quot;:2}&quot;, &quot;12:4:33.166 || ConneXt &gt;&gt;&gt;&gt; DEBUG &lt;&lt;&lt;&lt;&lt; AppInsight…ooting-in-fairhill-20170914.html&quot;,&quot;attr&quot;:&quot;set1&quot;}]&quot;]
@@ -804,17 +807,17 @@ Can be null: YES
 <pre><code>Connext.USER_STATES
 </code></pre>
 <p>The object structure:</p>
-<pre><code>{
-LoggedIn:&quot;Logged In&quot;
-NoActiveSubscription:&quot;No Active Subscription&quot;
-NotLoggedIn:&quot;Logged Out&quot;
-Subscribed:&quot;Subscribed&quot;
-SubscribedNotEntitled:&quot;Subscribed Not Entitled&quot;
-}
-Type: Object
-Can be null: NO
-</code></pre>
-<p></p>
+<pre class="hljs"><code><div>	{
+		LoggedIn:&quot;Logged In&quot;,
+		NoActiveSubscription:&quot;No Active Subscription&quot;,
+		NotLoggedIn:&quot;Logged Out&quot;,
+		Subscribed:&quot;Subscribed&quot;,
+		SubscribedNotEntitled:&quot;Subscribed Not Entitled&quot;
+	}
+	Type: Object
+	Can be null: NO
+ 
+</div></code></pre>
 <h1 id="events">Events</h1>
 <h3 id="how-to-use">How to use</h3>
 <p>All event listeners in Connext are defined as callback functions in Init method. Every event returns an event argument with the event specific data.<br>
@@ -827,7 +830,7 @@ To subscribe to event using callbacks the specific code should be under appropri
 		<span class="hljs-attr">publicEventHandlers</span>: {
 			<span class="hljs-attr">onActionShown</span>: <span class="hljs-function"><span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>)</span>{
 				<span class="hljs-keyword">var</span> nativeEventDetails = e; <span class="hljs-comment">// data of native JS event</span>
-				<span class="hljs-keyword">var</span> customDetails = e.detail;  <span class="hljs-comment">// custom data of event </span>
+				<span class="hljs-keyword">var</span> customDetails = e.detail;  <span class="hljs-comment">// custom data of event</span>
 				<span class="hljs-comment">// listener’s code goes here</span>
 			},
 			<span class="hljs-attr">AnyEventName</span>: <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params">e</span>) </span>{
@@ -849,22 +852,22 @@ To subscribe to event using callbacks the specific code should be under appropri
 <blockquote>
 <p>Each callback function of the events gets event object with parameters:</p>
 </blockquote>
-<pre class="hljs"><code><div>{
-    <span class="hljs-attr">Aui</span>: string <span class="hljs-comment">//Anonymous User Id</span>
-    AuthSystem: AUTHSYSTEM, <span class="hljs-comment">//mg2, auth0, janrain, custom</span>
+<pre><code>
+{
+    Aui: string //Anonymous User Id
+    AuthSystem: AUTHSYSTEM, //mg2, auth0, janrain, custom
     AuthProfile: AuthProfileModel
     MG2AccountData: details,
-    <span class="hljs-attr">CampaignId</span>: number,
-    <span class="hljs-attr">CampaignName</span>: string,
-    <span class="hljs-attr">Config</span>: ConfigModel,
-    <span class="hljs-attr">Conversation</span>: ConversationModel,
-    <span class="hljs-attr">EventData</span>: determinate <span class="hljs-keyword">for</span> each event type,
-    <span class="hljs-attr">MeterLevelId</span>: number,
-    <span class="hljs-attr">MeterLevel</span>: string,  <span class="hljs-comment">//"Metered | Free | Premuim"</span>
-    MeterLevelMethod: string , <span class="hljs-comment">//Default or Dynamic   </span>
+    CampaignId: number,
+    CampaignName: string,
+    Config: [ConfigPublicModel](#configuration),
+    Conversation: ConversationModel,
+    EventData: determinate for each event type,
+    MeterLevelId: number,
+    MeterLevel: string,  //"Metered | Free | Premuim"
+    MeterLevelMethod: string , //Default or Dynamic
 }
-</div></code></pre>
-<p></code></pre></p>
+</code></pre>
 <h3 id="list-of-simple-events">List of simple events</h3>
 <p>A full list of events fired by Connext is below:</p>
 <h4 id="oninit">onInit</h4>
@@ -926,23 +929,24 @@ To subscribe to event using callbacks the specific code should be under appropri
 <h4 id="onconversationexpired">onConversationExpired ---</h4>
 <p><em>version added: 1.17</em></p>
 <p><strong>EventGroup:</strong> onAnyLoadEvent,</p>
-<p>Fired when conversation is found</p>
+<p>Fired when conversation is expired</p>
 <p>@ EventData</p>
 <ul>
 <li>Reason – string – reason of expiration,</li>
 <li>Conversation – <a href="#conversation">object</a> -  expired conversation data object</li>
 <li>NextConversation – <a href="#conversation">object</a> -  expired conversation data object</li>
+<li>(<em>New</em>) ArticleCountReset - number</li>
 </ul>
 <h4 id="onconversationnotfound">onConversationNotFound ---</h4>
 <p><em>version added: 2.2</em></p>
 <p><strong>EventGroup:</strong> onAnyLoadEvent,</p>
-<p>Fired when conversation was not found<br>
-@ EventData</p>
+<p>Fired when conversation was not found</p>
+<p>@ EventData</p>
 <ul>
 <li>Current dynamic meter name</li>
-<li>EventData example</li>
 </ul>
-<pre>“Metered”   // current dynamic meter name  </pre>
+<p>EventData example:</p>
+<pre> “Metered”   // current dynamic meter name  </pre>
 <h4 id="onloaderror">onLoadError</h4>
 <p><em>version added: 2.2</em></p>
 <p><strong>EventGroup</strong>: onAnyLoadEvent</p>
@@ -2283,442 +2287,339 @@ Properties of object:
 
 ### Example:
 
+````javascript
 Conversations:{
 	Free:[{…}]
 	Metered:(2) [{…}, {…}]
 	Premium:[{…}]
 },
 Name:"test"
-
-
-
-
-### Child objects:
-
-**Conversations:**&lt;br&gt;
-*Type:* OBJECT&lt;br&gt;
-*Description:* Can contain 3 properties: Free, Metered and Premium. All of them are arrays of [conversations](#conversations).
-
-**Name:**&lt;br&gt;
-*Type:* STRING&lt;br&gt;
-*Description:* Name of campaign.
-
-
- 
-## Segment
-
-### Example:
-
-	SegmentType:"UserState"
-
-### Child objects:
-
-**SegmentType**&lt;br&gt;
-*Type:* STRING&lt;br&gt;
-*Description:* Type of segment. Can be: | AdBlock | ArticleAge | Device Type | Flittz Status | Geo | Hidden Field 
-| Incognito Mode | JSVar | Meta | Newsletter Reader | Newsletter Session 
-| Promise | Subdomain | URL Mask | URL Param | User State | 
-
-
-
- 
-## Rule
-
-### Example: 
-
-	Description:""
-	MeterLevelId:2
-	Name:"TestDD_DM_Rule"
-	Priority:1
-	Segments:(10) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
-
-
-### Child objects:
-
-**Description**&lt;br&gt;
-*Type:* STRING	&lt;br&gt;
-*Description:* Description of rule
-
-**MeterLevelId**&lt;br&gt;
-*Type:* INT	&lt;br&gt;
-*Description:* Id of meter level 
-
-**Name**&lt;br&gt;
-*Type:* STRING&lt;br&gt;	
-*Description:* Name of rule
-
-**Priority**&lt;br&gt;
-*Type:* INT	&lt;br&gt;
-*Description:* Priority of rule
-
-**Segments**&lt;br&gt;
-*Type:* ARRAY	&lt;br&gt;
-*Description:* Array of [segments](#segment)
- 
-## DynamicMeter
-
-### Example:
-
-	Active:true
-	Description:""
-	Name:"TestDD_DM"
-	Rules:(2) [{…}, {…}]
-
-### Child objects:
-
-**Active**&lt;br&gt;
-*Type:* BOOLEN	&lt;br&gt;
-*Description:* is this dynamic meter active
-
-**Description**&lt;br&gt;
-*Type:* STRING	&lt;br&gt;
-*Description:* Description of dynamic meter
-
-**Name**&lt;br&gt;
-*Type:* STRING	&lt;br&gt;
-*Description:* Name of dynamic meter
-
-**Rules**&lt;br&gt;
-*Type:* ARRAY	&lt;br&gt;
-*Description:* Array of [rules](#rule)
-
-
-
- 
-## Client
-
-### Example:
-
-	Active:true
-	Code:"Newsday"
-	Name:"Newsday"
-
-### Child objects: 
-
-**Active**&lt;br&gt;
-*Type:* BOOLEN	&lt;br&gt;
-*Description:* is this client active
-
-**Code**&lt;br&gt;
-*Type:* STRING	&lt;br&gt;
-*Description:* code of this client
-
-**Name**&lt;br&gt;
-*Type:* STRING	&lt;br&gt;
-*Description:* Name of this client
-
-
-
- 
-## Site
-
-### Example:
-
-	Active:true
-	Client:{id: 8, Name: "Newsday", Code: "Newsday", …}
-	RegistrationTypeId:5
-	SiteCode:"NSDY"
-
-### Child objects: 
-
-**Active**&lt;br&gt;
-*Type:* BOOLEN	&lt;br&gt;
-*Description:* is this site active
-
-**Client**&lt;br&gt;
-*Type:* OBJECT	&lt;br&gt;
-*Description:* [Client](#client) object
-
-**RegistrationTypeId**&lt;br&gt;
-*Type:* INT	&lt;br&gt;
-*Description:* Id of site’s registration type
-
-**SiteCode**&lt;br&gt;
-*Type:* STRING	&lt;br&gt;
-*Description:* Code of current site
- 
-
-
-
-
-## Settings
-
-*Type:* OBJECT	&lt;br&gt;
-*Can be null:* NO&lt;br&gt;
-*Can be not defined:* NO&lt;br&gt;
-*Description:* This object contains settings of current configuration
-
-### Example:
-    ActivationOnlyConfiguration: false
-    Code: "NSDY"
-    DefaultMeterLevelId: 2
-    DefaultProduct: null
-    LastPublishDate: 2019-03-04T11:03:28+03:00 
-    Name: "Test"
-    ReturnUrl: null
-    Site: {Active: true, RegistrationTypeId: 1, SiteCode: "TNS", Client: {…}}
-    UseParentDomain: false
-
-
-### Child objects: 
-
-**Code**&lt;br&gt;
-Type: STRING&lt;br&gt;
-Description: Code of configuration
-
-
-**DefaultMeterLevel**&lt;br&gt;
-*Type:* INT&lt;br&gt;
-*Description:* Id of default meter level
-
-**DefaultProduct**&lt;br&gt;
-*Type:* STRING&lt;br&gt;
-*Description:* Value of default product
-
-**LastPublishDate**&lt;br&gt;
-*Type:* STRING&lt;br&gt;
-*Description:* Date of latest publish of current configuration
-
-**Name**&lt;br&gt;
-*Type:* STRING&lt;br&gt;
-*Description:* Name of current configuration
-
-**ReturnUrl**&lt;br&gt;
-*Type:* STRING&lt;br&gt;
-*Description:* Default return URL value
-
-**Site**&lt;br&gt;
-*Type:* OBJECT&lt;br&gt;
-*Description:* [Site](#site) object
-
-
-**ActivationOnlyConfiguration** &lt;br&gt;
-*Type:* BOOLEAN&lt;br&gt;
-*Description:* Is it activation only configuration
-
-**UseParentDomain**&lt;br&gt;
-*Type:* BOOLEAN&lt;br&gt;
-*Description:* Is cross domain logic turned on
-
-
- 
-## AllowedIPlistSets
-
-*Type:* ARRAY&lt;br&gt;
-*Can be null:* NO&lt;br&gt;
-*Can be not defined:* NO&lt;br&gt;
-*Description:* array of allowed IP lists
-
-
-### Example:
-
-	0:
-	Active:true
-	CodesAreNotRequired:false
-	Name:"IP list 1"
-	1:{Name: "dgjdfhjkdfh", Active: true…}
-
-### Details of item of array: 
-
-**Active**&lt;br&gt;
-*Type:* BOOLEN	&lt;br&gt;
-*Description:* is this allowed IP list active
-
-**CodesAreNotRequired**&lt;br&gt;
-*Type:* BOOLEN	&lt;br&gt;
-*Description:* is this allowed require codes
-
-**Name**&lt;br&gt;
-*Type:* STRING 	&lt;br&gt;
-*Description:* Name of allow IP list set
-
-
- 
-## Configuration
-
-### Example:
-
-	AllowedIPlistSets:(2) [{…}, {…}]
-	Campaign:{Name: "-&gt; Campaign for Demos", Conversations: {…}}
-	DynamicMeter:{Active: true, Description: null, Name: "All premium meter", Rules: Array(1)}
-	Settings:{Code: "QWE", DefaultMeterLevelId: 2, DefaultProduct: null, LastPublishDate: Thu Jun 07 2018 19:00:13 GMT+0300 (Russia Standard Time), Name: "TestConfig1", …}
-	Site:{Active: true, RegistrationTypeId: 1, SiteCode: "TNS", Client: {…}}
-
-### Child objects:
-
-**Campaign**&lt;br&gt;
-*Type:* OBJECT 	&lt;br&gt;
-*Description:* [Campaign](#campaign) object
-
-**DynamicMeter**&lt;br&gt;
-*Type:* OBJECT 	&lt;br&gt;
-*Description:* [DynamicMeter](#dynamicmeter) object
-
-**Settings**&lt;br&gt;
-*Type:* OBJECT 	&lt;br&gt;
-*Description:* [Settings](#settings) object
-
-**Site**&lt;br&gt;
-*Type:* OBJECT&lt;br&gt; 	
-*Description:* [Site](#site) object
-
-**AllowedIPlistSets** &lt;br&gt;
-*Type:* ARRAY 	&lt;br&gt;
-*Description:* AllowedIPlistSets array
-
- 
-## UserProfile
-
-*Type:* OBJECT &lt;br&gt;	
-*Description:* Profile of user from 3rd party authentication system
-
-### Example:
-
-Auth0:https://auth0.com/docs/user-profile/user-profile-structure
-
-	clientID:"qaM1sDGqd4HYHfXoaRtb7wNHL0Y6lqb8"
-	created_at:"2018-04-09T08:49:09.954Z"
-	email:"lava@marketingg2.com"
-	email_verified:false
-	identities:Array(1)
-	0:
-		connection:"Username-Password-Authentication"
-		isSocial:false
-		provider:"auth0"
-		user_id:"5acb290544c2427e1fd9e199"
-	name:"lava@marketingg2.com"
-	nickname:"lava"
-	picture:"https://s.gravatar.com/avatar/5a3afdfc98545b70af740ef5f1218827?s=480&amp;r=pg&amp;d=https%3A%2F%2Fcdn.auth0.com%2Favatars%2Fla.png"
-	sub:"auth0|5acb290544c2427e1fd9e199"
-	updated_at:"2018-04-09T08:49:10.346Z"
-	user_id:"auth0|5acb290544c2427e1fd9e199"
-	user_metadata:
-		displayName:"lava"
-		mg2:
-				has_subscription:false
-
-Janrain: 
-
-	null
-
-MG2: 
-
-	null	
-
-Custom: 
-
-	DisplayName:"TESTTSET123@MAILINATOR.COM"
-	MasterId:"bc76c14b05a5f9ef734dc50152e48aa2"
-
-### Details:
-
-This object plugin is returned from 3rd party system and storing in Local Storage. &lt;br&gt;
-Structure of auth0 profile: https://auth0.com/docs/user-profile/user-profile-structure
-
-For Janrain and MG2 authentication systems plugin is not storing profile of user. &lt;br&gt;
-For Custom authentication system plugin can store any custom data.
-
-
- 
-## UserData
-
-*Type:* OBJECT 	&lt;br&gt;
-*Can be null:* YES&lt;br&gt;
-*Can be not defined:* NO&lt;br&gt;
-*Description:* Profile of user from account services
-
-### Example:
-    AuthSystem: "MG2"
-    DigitalAccess:
-        AccessLevel:
-            IsPremium: true
-            IsPurchase: false
-            IsUpgrade: false
-        EEditionUrl: null
-        Errors: null
-        IsAuthorized: true
-        Subscription:
-            AccountNumber: "1353748"
-            FirstName: "RACHAEL"
-            HouseHoldSubscriptionLevel: 10
-            LastName: "DUNBAR"
-            PaperCode: "MERC"
-        Success: true
-    IgmRegID: "z3yFrUU%2bgyQ%3d"
-    MasterId: "200000"
-    OwnedSubscriptions:
-        0:
-            AccountNumber: "1353748"
-            FirstName: "RACHAEL"
-            HouseHoldSubscriptionLevel: 10
-            LastName: "DUNBAR"
-            PaperCode: "MERC"
-    UserToken: null
-
-
-### Child objects:
-
-**AuthSystem**&lt;br&gt;
-*Type:* STRING 	&lt;br&gt;
-*Can be null:* YES&lt;br&gt;
-*Can be not defined:* YES&lt;br&gt;
-*Description:* Type of authentication system. &lt;br&gt;
-*Possible values:* MG2  | Auth0 |  Janrain | Custom
-
-**DigitalAccess**&lt;br&gt;
-*Type:* OBJECT | STRING 	&lt;br&gt;
-*Can be null:* YES&lt;br&gt;
-*Can be not defined:* YES&lt;br&gt;
-*Description:* Object contains response from DigitalAccess endpoint of Account services API.  
-
-##### Examples:
-
-	DigitalAccess:
-        AccessLevel:
-            IsPremium:true
-            IsPurchase:false
-            IsUpgrade:false
-        EEditionUrl:null
-        Errors:null
-        IsAuthorized:true
-        Subscription:
-            AccountNumber:"1353748"
-            DateStop:Fri Jun 15 2018 13:26:59 GMT+0300 (Russia Standard Time) {}
-            FirstName:"RACHAEL"
-            HouseHoldSubscriptionLevel:10
-            LastName:"DUNBAR"
-            PaperCode:"MERC"
-        Success:true
-
-**IgmRegID**&lt;br&gt;
-*Type:* STRING 	&lt;br&gt;
-*Description:* Value of cookie for supporting SSO (for MG2 authentication system)
-
-**MasterId**&lt;br&gt;
-*Type:* STRING 	&lt;br&gt;
-*Description:* customer registration id
-
-**Subscriptions**&lt;br&gt;
-*Type:* ARRAY	&lt;br&gt;
-*Description:* array of subscription objects
-
-##### Example of structure: 
-
-	Subscriptions:
-	OwnedSubscriptions:Array(1)
-	0:
-	AccountNumber:"1353748"
-	FirstName:"RACHAEL"
-	HouseHoldSubscriptionLevel:10
-	LastName:"DUNBAR"
-	PaperCode:"MERC"
-
-**UserToken**&lt;br&gt;
-*Type:* STRING	&lt;br&gt;
-*Can be null:* YES&lt;br&gt;
-*Can be not defined:* YES&lt;br&gt;
-*Description:* Authentication token of user.
 </div></code></pre>
+<h3 id="child-objects">Child objects:</h3>
+<p><strong>Conversations:</strong><br><br>
+<em>Type:</em> OBJECT<br><br>
+<em>Description:</em> Can contain 3 properties: Free, Metered and Premium. All of them are arrays of <a href="#conversations">conversations</a>.</p>
+<p><strong>Name:</strong><br><br>
+<em>Type:</em> STRING<br><br>
+<em>Description:</em> Name of campaign.</p>
+<h2 id="segment">Segment</h2>
+<h3 id="example">Example:</h3>
+<pre><code>TypeName:&quot;UserState&quot;
+</code></pre>
+<blockquote>
+<p>[!WARNING]<br>
+v 2.5 SegmentType rename to TypeName</p>
+</blockquote>
+<h3 id="child-objects">Child objects:</h3>
+<p><strong>TypeName</strong><br><br>
+<em>Type:</em> STRING<br><br>
+<em>Description:</em> Type of segment. Can be: | AdBlock | ArticleAge | Device Type | Flittz Status | Geo | Hidden Field<br>
+| Incognito Mode | JSVar | Meta | Newsletter Reader | Newsletter Session<br>
+| Promise | Subdomain | URL Mask | URL Param | User State |</p>
+<h2 id="rule">Rule</h2>
+<h3 id="example">Example:</h3>
+<pre><code>Description:&quot;&quot;
+MeterLevelId:2
+Name:&quot;TestDD_DM_Rule&quot;
+Priority:1
+Segments:(10) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+</code></pre>
+<h3 id="child-objects">Child objects:</h3>
+<p><strong>Description</strong><br><br>
+<em>Type:</em> STRING	<br><br>
+<em>Description:</em> Description of rule</p>
+<p><strong>MeterLevelId</strong><br><br>
+<em>Type:</em> INT	<br><br>
+<em>Description:</em> Id of meter level</p>
+<p><strong>Name</strong><br><br>
+<em>Type:</em> STRING<br>	<br>
+<em>Description:</em> Name of rule</p>
+<p><strong>Priority</strong><br><br>
+<em>Type:</em> INT	<br><br>
+<em>Description:</em> Priority of rule</p>
+<p><strong>Segments</strong><br><br>
+<em>Type:</em> ARRAY	<br><br>
+<em>Description:</em> Array of <a href="#segment">segments</a></p>
+<h2 id="dynamicmeter">DynamicMeter</h2>
+<h3 id="example">Example:</h3>
+<pre><code>Active:true
+Description:&quot;&quot;
+Name:&quot;TestDD_DM&quot;
+Rules:(2) [{…}, {…}]
+</code></pre>
+<h3 id="child-objects">Child objects:</h3>
+<p><strong>Active</strong><br><br>
+<em>Type:</em> BOOLEN	<br><br>
+<em>Description:</em> is this dynamic meter active</p>
+<p><strong>Description</strong><br><br>
+<em>Type:</em> STRING	<br><br>
+<em>Description:</em> Description of dynamic meter</p>
+<p><strong>Name</strong><br><br>
+<em>Type:</em> STRING	<br><br>
+<em>Description:</em> Name of dynamic meter</p>
+<p><strong>Rules</strong><br><br>
+<em>Type:</em> ARRAY	<br><br>
+<em>Description:</em> Array of <a href="#rule">rules</a></p>
+<p></p>
+<h2 id="client">Client</h2>
+<h3 id="example">Example:</h3>
+<pre><code>Active:true
+Code:&quot;Newsday&quot;
+Name:&quot;Newsday&quot;
+</code></pre>
+<h3 id="child-objects">Child objects:</h3>
+<p><strong>Active</strong><br><br>
+<em>Type:</em> BOOLEN	<br><br>
+<em>Description:</em> is this client active</p>
+<p><strong>Code</strong><br><br>
+<em>Type:</em> STRING	<br><br>
+<em>Description:</em> code of this client</p>
+<p><strong>Name</strong><br><br>
+<em>Type:</em> STRING	<br><br>
+<em>Description:</em> Name of this client</p>
+<p></p>
+<h2 id="site">Site</h2>
+<h3 id="example">Example:</h3>
+<pre><code>Active:true
+Client:{id: 8, Name: &quot;Newsday&quot;, Code: &quot;Newsday&quot;, …}
+RegistrationTypeId:5
+SiteCode:&quot;NSDY&quot;
+</code></pre>
+<h3 id="child-objects">Child objects:</h3>
+<p><strong>Active</strong><br><br>
+<em>Type:</em> BOOLEN	<br><br>
+<em>Description:</em> is this site active</p>
+<p><strong>Client</strong><br><br>
+<em>Type:</em> OBJECT	<br><br>
+<em>Description:</em> <a href="#client">Client</a> object</p>
+<p><strong>RegistrationTypeId</strong><br><br>
+<em>Type:</em> INT	<br><br>
+<em>Description:</em> Id of site’s registration type</p>
+<p><strong>SiteCode</strong><br><br>
+<em>Type:</em> STRING	<br><br>
+<em>Description:</em> Code of current site</p>
+<h2 id="settings">Settings</h2>
+<p><em>Type:</em> OBJECT	<br><br>
+<em>Can be null:</em> NO<br><br>
+<em>Can be not defined:</em> NO<br><br>
+<em>Description:</em> This object contains settings of current configuration</p>
+<h3 id="example">Example:</h3>
+<pre><code>ActivationOnlyConfiguration: false
+Code: &quot;NSDY&quot;
+DefaultMeterLevelId: 2
+DefaultProduct: null
+LastPublishDate: 2019-03-04T11:03:28+03:00 
+Name: &quot;Test&quot;
+ReturnUrl: null
+Site: {Active: true, RegistrationTypeId: 1, SiteCode: &quot;TNS&quot;, Client: {…}}
+UseParentDomain: false
+</code></pre>
+<h3 id="child-objects">Child objects:</h3>
+<p><strong>Code</strong><br><br>
+Type: STRING<br><br>
+Description: Code of configuration</p>
+<p><strong>DefaultMeterLevel</strong><br><br>
+<em>Type:</em> INT<br><br>
+<em>Description:</em> Id of default meter level</p>
+<p><strong>DefaultProduct</strong><br><br>
+<em>Type:</em> STRING<br><br>
+<em>Description:</em> Value of default product</p>
+<p><strong>LastPublishDate</strong><br><br>
+<em>Type:</em> STRING<br><br>
+<em>Description:</em> Date of latest publish of current configuration</p>
+<p><strong>Name</strong><br><br>
+<em>Type:</em> STRING<br><br>
+<em>Description:</em> Name of current configuration</p>
+<p><strong>ReturnUrl</strong><br><br>
+<em>Type:</em> STRING<br><br>
+<em>Description:</em> Default return URL value</p>
+<p><strong>Site</strong><br><br>
+<em>Type:</em> OBJECT<br><br>
+<em>Description:</em> <a href="#site">Site</a> object</p>
+<p><strong>ActivationOnlyConfiguration</strong> <br><br>
+<em>Type:</em> BOOLEAN<br><br>
+<em>Description:</em> Is it activation only configuration</p>
+<p><strong>UseParentDomain</strong><br><br>
+<em>Type:</em> BOOLEAN<br><br>
+<em>Description:</em> Is cross domain logic turned on</p>
+<p></p>
+<h2 id="allowediplistsets">AllowedIPlistSets</h2>
+<p><em>Type:</em> ARRAY<br><br>
+<em>Can be null:</em> NO<br><br>
+<em>Can be not defined:</em> NO<br><br>
+<em>Description:</em> array of allowed IP lists</p>
+<h3 id="example">Example:</h3>
+<pre><code>0:
+Active:true
+CodesAreNotRequired:false
+Name:&quot;IP list 1&quot;
+1:{Name: &quot;dgjdfhjkdfh&quot;, Active: true…}
+</code></pre>
+<h3 id="details-of-item-of-array">Details of item of array:</h3>
+<p><strong>Active</strong><br><br>
+<em>Type:</em> BOOLEN	<br><br>
+<em>Description:</em> is this allowed IP list active</p>
+<p><strong>CodesAreNotRequired</strong><br><br>
+<em>Type:</em> BOOLEN	<br><br>
+<em>Description:</em> is this allowed require codes</p>
+<p><strong>Name</strong><br><br>
+<em>Type:</em> STRING 	<br><br>
+<em>Description:</em> Name of allow IP list set</p>
+<p></p>
+<h2 id="configuration">Configuration</h2>
+<h3 id="example">Example:</h3>
+<pre><code>AllowedIPlistSets:(2) [{…}, {…}]
+Campaign:{Name: &quot;-&gt; Campaign for Demos&quot;, Conversations: {…}}
+DynamicMeter:{Active: true, Description: null, Name: &quot;All premium meter&quot;, Rules: Array(1)}
+Settings:{Code: &quot;QWE&quot;, DefaultMeterLevelId: 2, DefaultProduct: null, LastPublishDate: Thu Jun 07 2018 19:00:13 GMT+0300 (Russia Standard Time), Name: &quot;TestConfig1&quot;, …}
+Site:{Active: true, RegistrationTypeId: 1, SiteCode: &quot;TNS&quot;, Client: {…}}
+</code></pre>
+<h3 id="child-objects">Child objects:</h3>
+<p><strong>Campaign</strong><br><br>
+<em>Type:</em> OBJECT 	<br><br>
+<em>Description:</em> <a href="#campaign">Campaign</a> object</p>
+<p><strong>DynamicMeter</strong><br><br>
+<em>Type:</em> OBJECT 	<br><br>
+<em>Description:</em> <a href="#dynamicmeter">DynamicMeter</a> object</p>
+<p><strong>Settings</strong><br><br>
+<em>Type:</em> OBJECT 	<br><br>
+<em>Description:</em> <a href="#settings">Settings</a> object</p>
+<p><strong>Site</strong><br><br>
+<em>Type:</em> OBJECT<br> 	<br>
+<em>Description:</em> <a href="#site">Site</a> object</p>
+<p><strong>AllowedIPlistSets</strong> <br><br>
+<em>Type:</em> ARRAY 	<br><br>
+<em>Description:</em> AllowedIPlistSets array</p>
+<p></p>
+<h2 id="userprofile">UserProfile</h2>
+<p><em>Type:</em> OBJECT <br>	<br>
+<em>Description:</em> Profile of user from 3rd party authentication system</p>
+<h3 id="example">Example:</h3>
+<p>Auth0:https://auth0.com/docs/user-profile/user-profile-structure</p>
+<pre><code>clientID:&quot;qaM1sDGqd4HYHfXoaRtb7wNHL0Y6lqb8&quot;
+created_at:&quot;2018-04-09T08:49:09.954Z&quot;
+email:&quot;lava@marketingg2.com&quot;
+email_verified:false
+identities:Array(1)
+0:
+	connection:&quot;Username-Password-Authentication&quot;
+	isSocial:false
+	provider:&quot;auth0&quot;
+	user_id:&quot;5acb290544c2427e1fd9e199&quot;
+name:&quot;lava@marketingg2.com&quot;
+nickname:&quot;lava&quot;
+picture:&quot;https://s.gravatar.com/avatar/5a3afdfc98545b70af740ef5f1218827?s=480&amp;r=pg&amp;d=https%3A%2F%2Fcdn.auth0.com%2Favatars%2Fla.png&quot;
+sub:&quot;auth0|5acb290544c2427e1fd9e199&quot;
+updated_at:&quot;2018-04-09T08:49:10.346Z&quot;
+user_id:&quot;auth0|5acb290544c2427e1fd9e199&quot;
+user_metadata:
+	displayName:&quot;lava&quot;
+	mg2:
+			has_subscription:false
+</code></pre>
+<p>Janrain:</p>
+<pre><code>null
+</code></pre>
+<p>MG2:</p>
+<pre><code>null	
+</code></pre>
+<p>Custom:</p>
+<pre><code>DisplayName:&quot;TESTTSET123@MAILINATOR.COM&quot;
+MasterId:&quot;bc76c14b05a5f9ef734dc50152e48aa2&quot;
+</code></pre>
+<h3 id="details">Details:</h3>
+<p>This object plugin is returned from 3rd party system and storing in Local Storage. <br><br>
+Structure of auth0 profile: https://auth0.com/docs/user-profile/user-profile-structure</p>
+<p>For Janrain and MG2 authentication systems plugin is not storing profile of user. <br><br>
+For Custom authentication system plugin can store any custom data.</p>
+<p></p>
+<h2 id="userdata">UserData</h2>
+<p><em>Type:</em> OBJECT 	<br><br>
+<em>Can be null:</em> YES<br><br>
+<em>Can be not defined:</em> NO<br><br>
+<em>Description:</em> Profile of user from account services</p>
+<h3 id="example">Example:</h3>
+<pre><code>AuthSystem: &quot;MG2&quot;
+DigitalAccess:
+    AccessLevel:
+        IsPremium: true
+        IsPurchase: false
+        IsUpgrade: false
+    EEditionUrl: null
+    Errors: null
+    IsAuthorized: true
+    Subscription:
+        AccountNumber: &quot;1353748&quot;
+        FirstName: &quot;RACHAEL&quot;
+        HouseHoldSubscriptionLevel: 10
+        LastName: &quot;DUNBAR&quot;
+        PaperCode: &quot;MERC&quot;
+    Success: true
+IgmRegID: &quot;z3yFrUU%2bgyQ%3d&quot;
+MasterId: &quot;200000&quot;
+OwnedSubscriptions:
+    0:
+        AccountNumber: &quot;1353748&quot;
+        FirstName: &quot;RACHAEL&quot;
+        HouseHoldSubscriptionLevel: 10
+        LastName: &quot;DUNBAR&quot;
+        PaperCode: &quot;MERC&quot;
+UserToken: null
+</code></pre>
+<h3 id="child-objects">Child objects:</h3>
+<p><strong>AuthSystem</strong><br><br>
+<em>Type:</em> STRING 	<br><br>
+<em>Can be null:</em> YES<br><br>
+<em>Can be not defined:</em> YES<br><br>
+<em>Description:</em> Type of authentication system. <br><br>
+<em>Possible values:</em> MG2  | Auth0 |  Janrain | Custom</p>
+<p><strong>DigitalAccess</strong><br><br>
+<em>Type:</em> OBJECT | STRING 	<br><br>
+<em>Can be null:</em> YES<br><br>
+<em>Can be not defined:</em> YES<br><br>
+<em>Description:</em> Object contains response from DigitalAccess endpoint of Account services API.</p>
+<h5 id="examples">Examples:</h5>
+<pre><code>DigitalAccess:
+    AccessLevel:
+        IsPremium:true
+        IsPurchase:false
+        IsUpgrade:false
+    EEditionUrl:null
+    Errors:null
+    IsAuthorized:true
+    Subscription:
+        AccountNumber:&quot;1353748&quot;
+        DateStop:Fri Jun 15 2018 13:26:59 GMT+0300 (Russia Standard Time) {}
+        FirstName:&quot;RACHAEL&quot;
+        HouseHoldSubscriptionLevel:10
+        LastName:&quot;DUNBAR&quot;
+        PaperCode:&quot;MERC&quot;
+    Success:true
+</code></pre>
+<p><strong>IgmRegID</strong><br><br>
+<em>Type:</em> STRING 	<br><br>
+<em>Description:</em> Value of cookie for supporting SSO (for MG2 authentication system)</p>
+<p><strong>MasterId</strong><br><br>
+<em>Type:</em> STRING 	<br><br>
+<em>Description:</em> customer registration id</p>
+<p><strong>Subscriptions</strong><br><br>
+<em>Type:</em> ARRAY	<br><br>
+<em>Description:</em> array of subscription objects</p>
+<h5 id="example-of-structure">Example of structure:</h5>
+<pre><code>Subscriptions:
+OwnedSubscriptions:Array(1)
+0:
+AccountNumber:&quot;1353748&quot;
+FirstName:&quot;RACHAEL&quot;
+HouseHoldSubscriptionLevel:10
+LastName:&quot;DUNBAR&quot;
+PaperCode:&quot;MERC&quot;
+</code></pre>
+<p><strong>UserToken</strong><br><br>
+<em>Type:</em> STRING	<br><br>
+<em>Can be null:</em> YES<br><br>
+<em>Can be not defined:</em> YES<br><br>
+<em>Description:</em> Authentication token of user.</p>
 
 </body>
 </html>

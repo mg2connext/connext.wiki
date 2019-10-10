@@ -439,6 +439,7 @@ blockquote {
 <li><a href="#getuserprofile">GetUserProfile()</a></li>
 <li><a href="#getuserstate">GetUserState()</a></li>
 <li><a href="#getviewedarticles">GetViewedArticles()</a></li>
+<li><a href="#logout">Logout</a></li>
 <li><a href="#userstates">USER_STATES</a></li>
 </ul>
 </li>
@@ -446,190 +447,47 @@ blockquote {
 <ul>
 <li><a href="#how-to-use">How to use</a></li>
 <li><a href="#list-of-event-groups">List of event groups</a></li>
-<li><a href="#onanyloadevents">onAnyLoadEvents</a><br>
-- <a href="#onrun">onRun</a><br>
-- <a href="#onfinish">onFinish</a><br>
-- <a href="#oninit">onInit</a><br>
-- <a href="#onmeterlevelset">onMeterLevelSet</a><br>
-- <a href="#ondynamicmeterfound">onDynamicMeterFound</a><br>
-- <a href="#oncampaignfound">onCampaignFound</a><br>
-- <a href="#onconversationdetermined">onConversationDetermined</a><br>
-- <a href="#onconversationexpired">onConversationExpired</a><br>
-- <a href="#onconversationnotfound">onConversationNotFound</a><br>
-- <a href="#onloaderror">onLoadError</a><br>
-- <a href="#onactionnotfound">onActionNotFound</a><br>
-- <a href="#onviewsautoreset">onViewsAutoReset</a><br>
-- <a href="#onabcookieset">onABCookieSet</a><br>
-- <a href="#onabcookiefail">onABCookieFail</a><br>
-- <a href="#onadblockfound">onAdblockFound</a></li>
-<li><a href="#onanyactionevent">onAnyActionEvent</a><br>
-- <a href="#onactionshown">onActionShown</a><br>
-- <a href="#onpaywallshown">onPaywallShown</a><br>
-- <a href="#onactionclosed">onActionClosed</a><br>
-- <a href="#onbuttonclick">onButtonClick</a><br>
-- <a href="#onnewsdaybuttonclick">onNewsdayButtonClick</a></li>
-<li><a href="#onanyaccountstatusevent">onAnyAccountStatusEvent</a><br>
-- <a href="#onnotauthorized--onauthorized--onhasaccess">onNotAuthorized | onAuthorized | onHasAccess</a><br>
-- <a href="#onhasaccessnotentitled--onhasnoactivesubscription">onHasAccessNotEntitled | onHasNoActiveSubscription</a><br>
-- <a href="#onloggedin">onLoggedIn</a></li>
-<li><a href="#onanyipaccessevent">onAnyIPAccessEvent</a><br>
-- <a href="#onaccesstemplateshown">onAccessTemplateShown</a><br>
-- <a href="#onaccesstemplateclosed">onAccessTemplateClosed</a><br>
-- <a href="#onaccessgranted">onAccessGranted</a><br>
-- <a href="#onaccessdenied">onAccessDenied</a></li>
-<li><a href="#onanyactivationevent">onAnyActivationEvent</a><br>
-- <a href="#onactivationformshown">onActivationFormShown</a><br>
-- <a href="#onactivationloginstepshown">onActivationLoginStepShown</a><br>
-- <a href="#onactivationloginstepclosed">onActivationLoginStepClosed</a><br>
-- <a href="#onactivationlinkstepshown">onActivationLinkStepShown</a><br>
-- <a href="#onactivationlinkstepclosed">onActivationLinkStepClosed</a><br>
-- <a href="#onactivationlinkstepsubmitted">onActivationLinkStepSubmitted</a><br>
-- <a href="#onactivationlinksuccessstepshown">onActivationLinkSuccessStepShown</a><br>
-- <a href="#onactivationlinksuccessstepclosed">onActivationLinkSuccessStepClosed</a><br>
-- <a href="#onactivationlinkerrorstepshown">onActivationLinkErrorStepShown</a><br>
-- <a href="#onactivationlinkerrorstepclosed">onActivationLinkErrorStepClosed</a><br>
-- <a href="#onactivationformclosed">onActivationFormClosed</a><br>
-- <a href="#onactivationaccountcreated">onActivationAccountCreated</a></li>
-<li><a href="#onanylogintemplateevent">onAnyLoginTemplateEvent</a><br>
-- <a href="#onloginshown">onLoginShown</a><br>
-- <a href="#onloginclosed">onLoginClosed</a><br>
-- <a href="#onloginsuccess">onLoginSuccess</a><br>
-- <a href="#onloginerror">onLoginError</a></li>
-<li><a href="#onanynewsletterevent">onAnyNewsletterEvent</a><br>
-- <a href="#onnewsletterarrival">onNewsletterArrival</a><br>
-- <a href="#onnewslettersignup">onNewsletterSignUp</a><br>
-- <a href="#onnewslettersignupfails">onNewsletterSignUpFails</a></li>
-<li><a href="#onanyregistrationevent">onAnyRegistrationEvent</a><br>
-- <a href="#onregistrationclosed">onRegistrationClosed</a><br>
-- <a href="#onregistrationerror">onRegistrationError</a><br>
-- <a href="#onregistrationshown">onRegistrationShown</a><br>
-- <a href="#onregistrationsuccesslogin">onRegistrationSuccessLogin</a><br>
-- <a href="#onregistrationsuccessregister">OnRegistrationSuccessRegister</a></li>
+<li><a href="#onanyloadevents">onAnyLoadEvents</a></li>
+<li><a href="#onanyactionevent">onAnyActionEvent</a></li>
+<li><a href="#onanyaccountstatusevent">onAnyAccountStatusEvent</a></li>
+<li><a href="#onanyipaccessevent">onAnyIPAccessEvent</a></li>
+<li><a href="#onanyactivationevent">onAnyActivationEvent</a></li>
+<li><a href="#onanylogintemplateevent">onAnyLoginTemplateEvent</a></li>
+<li><a href="#onanynewsletterevent">onAnyNewsletterEvent</a></li>
+<li><a href="#onanyregistrationevent">onAnyRegistrationEvent</a></li>
 </ul>
 </li>
 <li><a href="#other-requirements">Other requirements</a>
 <ul>
-<li><a href="#html-templates-requirements">HTML Templates Requirements</a>
-<ul>
-<li><a href="#predefined-template-attributes">Predefined template attributes</a></li>
-<li><a href="#buttons-requirements">Buttons requirements</a></li>
-<li><a href="#generic-containers-and-template-builder-requirements">Generic containers and Template builder requirements</a></li>
-</ul>
-</li>
+<li><a href="#html-templates-requirements">HTML Templates Requirements</a></li>
 </ul>
 </li>
 <li><a href="#how-to">How to</a>
 <ul>
 <li><a href="#not-reset-viewed-articles-count">Not reset viewed articles count</a></li>
 <li><a href="#show-connext-debug-panel">Show Connext debug panel</a></li>
-<li><a href="#delay-connext-start">Delay Connext start</a>
-<ul>
-<li><a href="#manual-start">Manual start</a></li>
-<li><a href="#promise-based-start">Promise based start</a></li>
-</ul>
-</li>
+<li><a href="#delay-connext-start">Delay Connext start</a></li>
 <li><a href="#integrate-with-flittz">Integrate with Flittz</a></li>
 <li><a href="#integrate-with-3rd-party-account-service">Integrate with 3rd party Account service</a></li>
 <li><a href="#integrate-with-newsletter-widget">Integrate with Newsletter widget</a></li>
-<li><a href="#setup-activation-flow">Setup Activation flow</a>
-<ul>
-<li><a href="#activation-in-a-conversation">Activation in a conversation</a></li>
-<li><a href="#activation-only-configuration">Activation only configuration</a>
-<ul>
-<li><a href="#normal-mode">Normal mode</a></li>
-<li><a href="#silent-mode">Silent mode</a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a href="#setup-activation-flow">Setup Activation flow</a></li>
 </ul>
 </li>
 <li><a href="#objects-details">OBJECTS DETAILS</a>
 <ul>
-<li><a href="#action">Action:</a>
-<ul>
-<li><a href="#example">Example:</a></li>
-<li><a href="#child-objects">Child objects:</a></li>
-</ul>
-</li>
-<li><a href="#conversation">Conversation</a>
-<ul>
-<li><a href="#example-1">Example:</a></li>
-<li><a href="#child-options">Child options:</a><br>
-- <a href="#articleleftbr">ArticleLeft<br></a><br>
-- <a href="#datebr">Date<br></a><br>
-- <a href="#paywalllimitbr">PaywallLimit<br></a><br>
-- <a href="#viewsbr">Views<br></a></li>
-</ul>
-</li>
-<li><a href="#campaign">Campaign</a>
-<ul>
-<li><a href="#example-2">Example:</a></li>
-<li><a href="#child-objects-1">Child objects:</a></li>
-</ul>
-</li>
-<li><a href="#segment">Segment</a>
-<ul>
-<li><a href="#example-3">Example:</a></li>
-<li><a href="#child-objects-2">Child objects:</a></li>
-</ul>
-</li>
-<li><a href="#rule">Rule</a>
-<ul>
-<li><a href="#example-4">Example:</a></li>
-<li><a href="#child-objects-3">Child objects:</a></li>
-</ul>
-</li>
-<li><a href="#dynamicmeter">DynamicMeter</a>
-<ul>
-<li><a href="#example-5">Example:</a></li>
-<li><a href="#child-objects-4">Child objects:</a></li>
-</ul>
-</li>
-<li><a href="#client">Client</a>
-<ul>
-<li><a href="#example-6">Example:</a></li>
-<li><a href="#child-objects-5">Child objects:</a></li>
-</ul>
-</li>
-<li><a href="#site">Site</a>
-<ul>
-<li><a href="#example-7">Example:</a></li>
-<li><a href="#child-objects-6">Child objects:</a></li>
-</ul>
-</li>
-<li><a href="#settings">Settings</a>
-<ul>
-<li><a href="#example-8">Example:</a></li>
-<li><a href="#child-objects-7">Child objects:</a></li>
-</ul>
-</li>
-<li><a href="#allowediplistsets">AllowedIPlistSets</a>
-<ul>
-<li><a href="#example-9">Example:</a></li>
-<li><a href="#details-of-item-of-array">Details of item of array:</a></li>
-</ul>
-</li>
-<li><a href="#configuration">Configuration</a>
-<ul>
-<li><a href="#example-10">Example:</a></li>
-<li><a href="#child-objects-8">Child objects:</a></li>
-</ul>
-</li>
-<li><a href="#userprofile">UserProfile</a>
-<ul>
-<li><a href="#example-11">Example:</a></li>
-<li><a href="#details">Details:</a></li>
-</ul>
-</li>
-<li><a href="#userdata">UserData</a>
-<ul>
-<li><a href="#example-12">Example:</a></li>
-<li><a href="#child-objects-9">Child objects:</a><br>
-- <a href="#examples">Examples:</a><br>
-- <a href="#example-of-structure">Example of structure:</a></li>
-</ul>
-</li>
+<li><a href="#action">Action:</a></li>
+<li><a href="#conversation">Conversation</a></li>
+<li><a href="#campaign">Campaign</a></li>
+<li><a href="#segment">Segment</a></li>
+<li><a href="#rule">Rule</a></li>
+<li><a href="#dynamicmeter">DynamicMeter</a></li>
+<li><a href="#client">Client</a></li>
+<li><a href="#site">Site</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#allowediplistsets">AllowedIPlistSets</a></li>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#userprofile">UserProfile</a></li>
+<li><a href="#userdata">UserData</a></li>
 </ul>
 </li>
 </ul>
@@ -1041,6 +899,12 @@ Can be null: NO
 Type: ARRAY
 Can be null: YES
 </code></pre>
+<h2 id="logout">Logout</h2>
+<p>This method is  logout a user.</p>
+<p><em>Added in 2.5 version</em></p>
+<blockquote>
+<p>Connext.Logout()</p>
+</blockquote>
 <h2 id="userstates">USER_STATES</h2>
 <p>This object contains all available types of state of user. It can be used for custom auth system.</p>
 <pre><code>Connext.USER_STATES

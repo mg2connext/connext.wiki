@@ -1,5 +1,4 @@
 ConneXt Documentation Dev
-* (branch release documentation from it)*
 - [Installation](#installation)
 	- [Initializing](#initializing)
 - [Options](#options)

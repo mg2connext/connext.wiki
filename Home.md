@@ -6,4 +6,4 @@ Documentation by versions:
 ### [v1.17](https://github.com/mg2connext/connext/wiki/v1.17)
 ### [v2.2](https://github.com/mg2connext/connext/wiki/v2.2)
 ### [v2.5](https://github.com/mg2connext/connext/wiki/v2.5)
-### [Dev](https://github.com/mg2connext/connext/wiki/dev)
+### [Dev (branch release documentation from it)](https://github.com/mg2connext/connext/wiki/dev)
